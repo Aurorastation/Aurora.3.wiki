@@ -4,7 +4,7 @@ This is how most Destroy() procs should look:
 ```dm
 /obj/mything/Destroy()
     some_global_list_of_mythings -= src
-	return ..()
+    return ..()
 ```
 
 SSgarbage also accepts deletion hints. Most of the time you should not need these. These are the hints that are understood:
@@ -29,20 +29,20 @@ Example of a Destroy() with a hint:
 ```dm
 /obj/mything/myotherthing/Destroy()
     some_global_list_of_myotherthings -= src
-	..()
-	return QDEL_HINT_HARDDEL
+    ..()
+    return QDEL_HINT_HARDDEL
 ```
 
 Example of a Destroy() with a force-respecting hint:
 ```dm
 /obj/mything/myotherotherthing/Destroy(force = FALSE)
-	if (!force)
-		world << "Something tried to delete [src]!"
-		return QDEL_HINT_LETMELIVE
+    if (!force)
+        world << "Something tried to delete [src]!"
+        return QDEL_HINT_LETMELIVE
 
-	// force-deletion
-	world << "[src] force-deleted."
-	return ..()
+    // force-deletion
+    world << "[src] force-deleted."
+    return ..()
 ```
 
 Additionally, `qdel()` has a new parameter: `force`. `/proc/qdel(datum/the_thing, force = FALSE)`. If force is `TRUE`, the object is force-deleted.
