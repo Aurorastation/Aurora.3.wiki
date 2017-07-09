@@ -44,7 +44,7 @@ To delete a timer, use `deltimer(the_return_value_of_addtimer)`. Deltimer will r
 It is safe to re-delete a timer already deleted, or a null variable. Deltimer will do nothing and return `FALSE` in this case.
 
 Example:
-```
+```dm
 /proc/my_proc()
 	world << "my_proc invoked!"
   
