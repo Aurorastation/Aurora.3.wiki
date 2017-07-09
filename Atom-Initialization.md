@@ -8,7 +8,7 @@ Overriding/defining `New()` should be avoided when possible in favor of `Initial
 `Initialize()` always has at least one argument: `mapload`. It is always the first argument. `mapload` is `TRUE` if the atom is being initialized during map loading (such as at server startup), `FALSE` otherwise. If any other arguments are passed to `New()`, they will come after mapload. Initialize must return parent or call parent and return an initialization hint.
 
 Example:
-```
+```DM
 /obj/myobj/Initialize(mapload)
 	. = ..()
 	if (mapload)
@@ -33,7 +33,7 @@ Initialize can return a hint instead of parent (although parent should still be 
 `LateInitialize()` is another initialization proc that can be defined to do things that require the rest of the objects in the world to be initialized first. It does not need to return anything or call parent.
 
 Example:
-```
+```DM
 /obj/myobj/LateInitialize()
 	world << "[src] late initialized!"
 ```
