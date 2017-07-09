@@ -7,6 +7,7 @@ Documentation regarding common APIs which speed up feature implementation and sh
 * [[Lazy Lists|Lazy-Lists]]
 * [[Overlays|Overlays]]
 * [[Processing APIs|Processing-Subsystems]]
+* [[Common Helpers|Common-Helpers]]
 
 ### Subsystems
 Documentation regarding our implementation of StonedMC (SMC).
