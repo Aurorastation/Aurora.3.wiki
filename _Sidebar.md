@@ -8,8 +8,8 @@ Documentation regarding common APIs which speed up feature implementation and sh
 * [[Overlays|Overlays]]
 * [[Processing APIs|Processing-Subsystems]]
 
-### SubSystems
-Documentation regarding the Stoned Master Controller (SMC) implemented in our code.
+### Subsystems
+Documentation regarding our implementation of StonedMC (SMC).
 * [[MC Status Panel|MC-Status-Panel]]
 * [[Subsystem List|Subsystem-List]]
 
