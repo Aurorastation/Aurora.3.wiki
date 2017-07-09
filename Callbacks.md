@@ -13,13 +13,13 @@ Proc belonging to an object, defined on a parent type: `CALLBACK(some_object, /a
 A callback can be manually called using `Invoke()`.
 
 Example:
-```
+```dm
 /datum/callback/mycallback = CALLBACK(GLOBAL_PROC, /proc/do_the_thing)`
 var/return_val = mycallback.Invoke()
 ```
 
 Additional arguments may also be passed with invoke, like so:
-```
+```dm
 /datum/callback/mycallback = CALLBACK(GLOBAL_PROC, /proc/do_the_thing)`
 var/return_val = mycallback.Invoke(some_argument, some_other_argument)
 ```
