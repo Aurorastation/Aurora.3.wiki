@@ -1,4 +1,3 @@
-# Overview #
 The LAZY* helpers are a set of defines useful for working with lists in a way that only keeps them around when they're actually needed. Lazy list operators should not be used on lists that are passed by reference as they may break the reference.
 
 Lazy lists are useful for lowering the memory usage of list heavy objects and should generally be preferred over standard lists.
