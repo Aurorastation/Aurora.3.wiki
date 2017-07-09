@@ -7,8 +7,8 @@ All commits whose authorship dates are not prior to `1420675200 +0000` are assum
 
 # Coding Standards
 
-### Absoloute Pathing
-Absoloute pathing has to be used for type, proc, and verb definitions. This is to make searching and reading easier.
+### Absolute Pathing
+Absolute pathing has to be used for type, proc, and verb definitions. This is to make searching and reading easier.
 
 An example of properly pathed code:
 ```DM
@@ -29,7 +29,7 @@ An example of badly pathed code:
 ```
 
 ### qdel() and Destroy() usage
-All objects with an applicable type need to be deleted by `qdel()`, as opposed to the regular `del()` proc. While conducting this action, make sure you remove all possible references to the object you assign for deletion *after* calling `qdel()`. This will enable the SMC garbage collector to handle the objects assigned to it at its own pace, thus reducing lag in the long run.
+All objects with an applicable type need to be deleted by `qdel()`, as opposed to the regular `del()` proc. While conducting this action, make sure you remove all possible references to the object you assign for deletion *after* calling `qdel()`. This will enable the garbage collector to handle the objects assigned to it at its own pace, thus reducing lag in the long run.
 
 An example of how to use `qdel()`:
 ```DM
@@ -71,8 +71,12 @@ An example of how to define `Destroy()` for an item that needs it:
 * savefile
 * SQLLite object
 * list objects.
+* turfs
+* areas
 
-You will have to use the regular `del()` proc to delete any object of that type.
+You will have to use the regular `del()` proc to delete any object of that type (except for `/turf`, which should use `ChangeTurf()`).
+
+More details on qdel, Garbage, and `Destroy()` are available [[here|Garbage, qdel, and Destroy]].
 
 ### HTML styling for user output
 All text output to the user, specially if the output operator `<<` is used, should be formatted in proper HTML. DM text macros for styling, such as `\red` and `\blue`, are no longer to be used actively. This will enable the modification of used HTML styling later down the line, via the centralized .css files. It will also enable a switch from an output panel, to other output methods.
