@@ -16,15 +16,11 @@ Generally the first argument should be a `CALLBACK()` call, like `addtimer(CALLB
 Flags is a bitfield, and as such these values can be OR'd to combine them.
 The following flags are understood by addtimer:
 
-`TIMER_UNIQUE` -> Do not run timer if an identical timer is already running.
-
-`TIMER_OVERRIDE` (used with `TIMER_UNIQUE`) -> If an identical timer is already running, stop it and run this one instead.
-
-`TIMER_CLIENT_TIME` -> Calculate time with more accurate client time. More expensive to track, should only be used to sync things with events that happen client-side, such as animations or sounds.
-
-`TIMER_STOPPABLE` -> `addtimer()` will return a value that can be used to stop the timer with `deltimer()`.
-
-`TIMER_NO_HASH_WAIT` -> The timer's `time` variable will not be used to check if a timer is unique.
+* `TIMER_UNIQUE` -> Do not run timer if an identical timer is already running.
+* `TIMER_OVERRIDE` (used with `TIMER_UNIQUE`) -> If an identical timer is already running, stop it and run this one instead.
+* `TIMER_CLIENT_TIME` -> Calculate time with more accurate client time. More expensive to track, should only be used to sync things with events that happen client-side, such as animations or sounds.
+* `TIMER_STOPPABLE` -> `addtimer()` will return a value that can be used to stop the timer with `deltimer()`.
+* `TIMER_NO_HASH_WAIT` -> The timer's `time` variable will not be used to check if a timer is unique.
 
 # General Usage #
 The most common way to use addtimer is:
