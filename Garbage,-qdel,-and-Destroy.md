@@ -1,7 +1,7 @@
 A new garbage collector has been introduced with the SMC PR, this comes with new features for Destroy() as well as a requirement to return parent in Destroy().
 
 This is how most Destroy() procs should look:
-```
+```dm
 /obj/mything/Destroy()
     some_global_list_of_mythings -= src
 	return ..()
@@ -26,7 +26,7 @@ SSgarbage also accepts deletion hints. Most of the time you should not need thes
 To use a hint, return it instead of returning parent. You must still call parent. If you're using `QDEL_HINT_POOL` or `QDEL_HINT_LETMELIVE`, you *must* respect the force parameter. If you do not respect the force parameter, the GC will delete you anyways on force delete. Admin-delete uses force-delete.
 
 Example of a Destroy() with a hint:
-```
+```dm
 /obj/mything/myotherthing/Destroy()
     some_global_list_of_myotherthings -= src
 	..()
@@ -34,7 +34,7 @@ Example of a Destroy() with a hint:
 ```
 
 Example of a Destroy() with a force-respecting hint:
-```
+```dm
 /obj/mything/myotherotherthing/Destroy(force = FALSE)
 	if (!force)
 		world << "Something tried to delete [src]!"
