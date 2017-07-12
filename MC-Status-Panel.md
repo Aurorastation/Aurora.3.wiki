@@ -30,7 +30,7 @@ The `Failsafe` line has the following values:
 This only applies during normal server operation, this changes during Master Initialization.
 
 Example:
-`[ ] Disposals    0ms|1%|0    P:0`
+`[ ] Disposals    0ms|1%(0%)|0    P:0`
 
 The `[ ]` will sometimes have a letter inside it, which indicates a state other than idle.
 
@@ -43,11 +43,13 @@ The following letters can show:
 | P      | Paused (`MC_TICK_CHECK`) |
 | S      | `fire()` is sleeping. |
 
-The `0ms|1%|0` section gives information about how much CPU time the subsystem used in its last fire.
+The `0ms|1%(0%)|0` section gives information about how much CPU time the subsystem used in its last fire.
 
-The `0ms` refers to approximately how much time the last fire took to run.
+The `0ms` refers to approximately how much CPU time (not real time) the last fire took to run.
 
 The `1%` refers to approximately how much of a tick (accumulated over tick-checks) the last fire used.
+
+The `(0%)` refers to how much this subsystem has gone over its tick allotment set by the MC; this is an indicator that the subsystem may be causing lag and requires more granular tick-checking. Sleeping in `fire()` should not inflate this value, only blocking calls do. Values over 100% means the subsystem has consumed entire BYOND ticks without tick-checking.
 
 The `0` refers to how many ticks (accumulated over tick-checks) the last fire used.
 
