@@ -17,4 +17,4 @@ Documentation regarding our implementation of StonedMC (SMC).
 
 ### Standards
 A collection of standards and guidelines applied to the Github work environment.
-* [Contribution and Code Standards](../../tree/master/.github/CONTRIBUTING.md)
+* [Contribution and Code Standards](../tree/master/.github/CONTRIBUTING.md)
