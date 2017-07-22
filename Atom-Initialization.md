@@ -34,6 +34,11 @@ Initialize can return a hint instead of parent (although parent should still be 
 
 Example:
 ```DM
+/obj/myobj/Initialize()
+	..()
+	world << "[src] initialized!"
+	return INITIALIZE_HINT_LATELOAD
+
 /obj/myobj/LateInitialize()
 	world << "[src] late initialized!"
 ```
