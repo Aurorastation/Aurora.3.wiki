@@ -8,10 +8,11 @@ For humans specifically, `isspecies` style helpers exist in [code/modules/mob/mo
 ## Garbage Collection ##
 |Call|File|Description|
 |-|-|-|
-|`QDELETED(atom)`|[code/__defines/qdel.dm](https://github.com/Aurorastation/Aurora.3/blob/master/code/__defines/qdel.dm)|Macro. Returns `TRUE` if `atom` is either `null` or it's been `qdel`-d.|
+|`QDELETED(datum)`|[code/__defines/qdel.dm](https://github.com/Aurorastation/Aurora.3/blob/master/code/__defines/qdel.dm)|Macro. Returns `TRUE` if `atom` is either `null` or it's been `qdel`-d.|
 |`QDEL_NULL(varname)`|[code/__defines/qdel.dm](https://github.com/Aurorastation/Aurora.3/blob/master/code/__defines/qdel.dm)|Macro. Invokes `qdel(varname)` followed by `varname = null`.|
-|`QDEL_IN(atom, time)`|[code/__defines/qdel.dm](https://github.com/Aurorastation/Aurora.3/blob/master/code/__defines/qdel.dm)|Macro. Sets up a timer to invoke `qdel(atom)` in `time` deciseconds. It returns the timer's ID, so you can save it for cancellation.|
-|`SOFTREF(atom)`|[code/__defines/qdel.dm](https://github.com/Aurorastation/Aurora.3/blob/master/code/__defines/qdel.dm)|Equivalent to `"\ref[atom]"`. Used to store soft references to objects. Soft-refs do not stop an object from deleting, and thus don't have to be nulled. However, they do have to be checked before use!|
+|`QDEL_IN(datum, time)`|[code/__defines/qdel.dm](https://github.com/Aurorastation/Aurora.3/blob/master/code/__defines/qdel.dm)|Macro. Sets up a timer to invoke `qdel(atom)` in `time` deciseconds. It returns the timer's ID, so you can save it for cancellation.|
+|`SOFTREF(datum)`|[code/__defines/qdel.dm](https://github.com/Aurorastation/Aurora.3/blob/master/code/__defines/misc.dm)|Equivalent to `"\ref[atom]"`. Used to store soft references to objects. Soft-refs do not stop an object from deleting, and thus don't have to be nulled. However, they do have to be checked before use! This is now mostly deprecated and `WEAKREF` is preferred when possible.|
+|`WEAKREF(datum)`|[code/__defines/misc.dm](https://github.com/Aurorastation/Aurora.3/blob/master/code/__defines/misc.dm)|Fetches a `/datum/weakref` to this datum/atom, or creates a new one if it does not exist. See the section on WEAKREF in the qdel section of this wiki for more details on weakrefs.|
 
 ## Unsorted ##
 |Call|File|Description|
