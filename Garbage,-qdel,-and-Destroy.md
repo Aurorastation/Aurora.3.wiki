@@ -13,12 +13,14 @@ This is how most Destroy() procs should generally be structured:
 # Advanced Usage #
 The garbage collector also understands deletion hints. Most of the time you should not need these, but they can be used when objects require special deletion behavior, such as hard-deletion or deletion immortality. These are the hints that are understood:
 
-* `QDEL_HINT_QUEUE` -> Handle deletion normally. This is the default, you generally shouldn't need to manually specify this.
-* `QDEL_HINT_LETMELIVE` -> Do not delete on *non-forced* qdel. If you use this hint, you **must** respect force deletions. The GC will ignore this hint and complain if it is returned on force-delete.
-* `QDEL_HINT_IWILLGC` -> This object will handle GC itself and the GC should leave it alone. Functionally the same as LETMELIVE. Returning this hint will cause the GC to not check up on it to see if it deleted, and as such it will not be queued & use GC resources. Objects that use this hint *do not* need to obey force, but **this hint should not be used to make objects that are immortal to force-delete.**
-* `QDEL_HINT_HARDDEL` -> Hard-delete this object instead of attempting to GC it. Garbage will wait until the next tick where it has free processing time to delete. Can be expensive, avoid usage if possible.
-* `QDEL_HINT_HARDDEL_NOW` -> Hard-deletes this object *ASAP* (within the same stack as qdel). Works even if the garbage collector is not running or is non-responsive. Can be expensive, avoid usage if possible.
-* `QDEL_HINT_FINDREFERENCE` -> Functionally identical to `QDEL_HINT_QUEUE`, except the GC will run find-references on del if `TESTING` is defined. In a non-testing compile environment, has no special behavior.
+|Hint|Behavior|
+|-|-|
+|`QDEL_HINT_QUEUE`|Handle deletion normally. This is the default, you generally shouldn't need to manually specify this.|
+|`QDEL_HINT_LETMELIVE`|Do not delete on *non-forced* qdel. If you use this hint, you **must** respect force deletions. The GC will ignore this hint and complain if it is returned on force-delete.|
+|`QDEL_HINT_IWILLGC`|This object will handle GC itself and the GC should leave it alone. Functionally the same as LETMELIVE. Returning this hint will cause the GC to not check up on it to see if it deleted, and as such it will not be queued & use GC resources. Objects that use this hint *do not* need to obey force, but **this hint should not be used to make objects that are immortal to force-delete.**|
+|`QDEL_HINT_HARDDEL`|Hard-delete this object instead of attempting to GC it. Garbage will wait until the next tick where it has free processing time to delete. Can be expensive, avoid usage if possible.|
+|`QDEL_HINT_HARDDEL_NOW`|Hard-deletes this object *ASAP* (within the same stack as qdel). Works even if the garbage collector is not running or is non-responsive. Can be expensive, avoid usage if possible.|
+|`QDEL_HINT_FINDREFERENCE`|Functionally identical to `QDEL_HINT_QUEUE`, except the GC will run find-references on del if `TESTING` is defined. In a non-testing compile environment, has no special behavior. Be warned that find-references can take upwards of 10 minutes to run, during which it will cause a lot of lag.|
 
 To use a hint, return it instead of returning parent. You must still call parent. If you're using `QDEL_HINT_LETMELIVE`, you *must* respect the force parameter. If you do not respect the force parameter, the GC will delete you anyways on force delete and make noise in server logs. Admin-delete uses force-delete.
 
