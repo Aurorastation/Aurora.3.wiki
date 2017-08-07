@@ -22,3 +22,7 @@ Removes all non-priority overlays from an object UNLESS `priority` is true.
 `/atom/copy_overlays(atom/other_atom, cut_old = FALSE)`
 
 Copies another atom's overlays (excluding priority) to this atom. If `cut_old` is true, this atom's existing overlays (excluding priority) will be cut first.
+
+`/atom/compile_overlays()`
+
+Forces the atom to immediately build its overlays list instead of waiting for SSoverlays to do it. Most of the time this shouldn't need to be called directly.
