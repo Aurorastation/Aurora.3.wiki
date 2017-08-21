@@ -5,7 +5,7 @@
 | Arrivals                 | SSarrivals         | Controls the Odin arrivals shuttle & handles Odin despawn timeout.                                                               |
 | Assets                   | SSassets           | Player asset cache. Handles sending of NanoUI and other HTML assets to players. Does not fire.                                   |
 | Chemistry                | SSchemistry        | Handles multi-tick chemical reactions.                                                                                           |
-| Effects Master           | SSeffects          | Handles new-style effect ticks. Currently only used by sparks.                                                                   |
+| Effects Master           | SSeffects          | Handles new-style effect ticks.                                                                   |
 | Emergency Shuttle        | emergency_shuttle  | Handles emergency shuttle movement & calling.                                                                                    |
 | Events                   | SSevents           | Handles random event scheduling & ticks.                                                                                         |
 | Explosives               | SSexplosives       | Handles explosion processing.                                                                                                    |
