@@ -9,6 +9,7 @@ Documentation regarding common APIs which speed up feature implementation and sh
 * [[Processing APIs|Processing-Subsystems]]
 * [[Common Helpers|Common-Helpers]]
 * [[MySQL|MySQL]]
+* [[Global Listeners|Global-Listeners]]
 
 ### Subsystems
 Documentation regarding our implementation of StonedMC (SMC).
