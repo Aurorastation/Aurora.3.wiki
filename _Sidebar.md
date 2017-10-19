@@ -8,9 +8,7 @@ Documentation regarding common APIs which speed up feature implementation and sh
 * [[Overlays|Overlays]]
 * [[Processing APIs|Processing-Subsystems]]
 * [[Common Helpers|Common-Helpers]]
-* [[MySQL|MySQL]]
 * [[Global Listeners|Global-Listeners]]
-* [[Preferences|Preferences]]
 
 ### Subsystems
 Documentation regarding our implementation of StonedMC (SMC).
@@ -20,3 +18,8 @@ Documentation regarding our implementation of StonedMC (SMC).
 ### Standards
 A collection of standards and guidelines applied to the Github work environment.
 * [Contribution and Code Standards](../tree/master/.github/CONTRIBUTING.md)
+
+### Less common APIs
+Documentation for less used APIs that are not often needed.
+* [[Preferences|Preferences]]
+* [[MySQL|MySQL]]
