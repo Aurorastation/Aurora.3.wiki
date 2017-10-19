@@ -4,7 +4,7 @@ Preferences on Aurora are primarily geared towards utilizing the MySQL database.
 
 The API for preferences suggests the creation of list datums per every visible page in the character setup window.
 
-## Categories
+# Categories
 
 Each category is defined by a new `/datum/category_group/player_setup_category` class. These are all declared in the `code/modules/client/preference_setup/preference_setup.dm` file. There are four variables per prototype that you should pay attention to:
 * `name` - self-explanatory, a simple name for the category.
@@ -14,7 +14,7 @@ Each category is defined by a new `/datum/category_group/player_setup_category` 
   * `SQL_PREFERENCES` are loaded first, before character data, and are saved whenever global preferences are edited.
   * `SQL_CHARACTER` are loaded after preferences. They're also only saved whenever the player presses the `save` button in character setup, and loaded whenever a new character is loaded.
 
-## Category Items
+# Category Items
 
 Category items is where the "magic happens". It's where you handle specific data and generate the UI for editing it. Each item also manages its loading and data validation, allowing for special conditions and backend logic.
 
@@ -24,7 +24,7 @@ The general idea is that category items will describe how variables owned by eit
 
 To set up a category item properly, you will need to override a set of procs.
 
-### load/save_character
+## load/save_character
 
 ```dm
 /datum/category_item/player_setup_item/proc/save_character(var/savefile/S)
@@ -45,7 +45,7 @@ These two are old file system saving and loading procs. They're simple enough, a
 	S["hair_blue"]         << pref.b_hair
 ```
 
-### SQL Loading & Saving
+## SQL Loading & Saving
 
 The MySQL API is a bit more complex and more powerful. There are four procs that you should be aware of:
 ```dm
@@ -57,7 +57,7 @@ The MySQL API is a bit more complex and more powerful. There are four procs that
 
 All of these **must** return an instance of type `/list`, even if said list empty.
 
-#### gather_load_query
+### gather_load_query
 
 `gather_load_query` is responsible for describing what data is getting pulled from what tables, and based on what arguments the query is executed. It also describes into which variables the data will be stored right after loading. The list has the following key-value structure:
 
@@ -81,7 +81,7 @@ The list attached to `"vars"` is an optionally associated list containing `SQL c
 
 The list attached to `"args"` describes what is written into the `WHERE` clause of the category's query. The args are populated each query by `gather_load_parameters`. So whatever values are written into the `"args"` list must be populated by `gather_load_parameters` of the same class.
 
-#### gather_load_parameters
+### gather_load_parameters
 
 This proc populates the arguments for the `WHERE` clause in the load query. As described earlier, all arguments referenced in the queries of `gather_load_query` must be populated here. Though this list is not table dependent.
 
@@ -94,7 +94,7 @@ The list returned from this proc is a very simple key -> value list of `"argumen
 	return list("id" = pref.current_character)
 ```
 
-#### gather_save_query
+### gather_save_query
 
 Similarly to `gather_load_query`, this describes what data to save into which columns. Though the key list structure is simpler, as it does not require the specification of arguments explicitly. Nor does it require the specification of variable names. Just like with `gather_load_query`, multiple tables can be specified.
 
@@ -119,7 +119,7 @@ INSERT INTO ss13_characters (hair_colour, id, ckey) VALUES (:hair_colour:, :id:,
 
 Effectively, `id` and `ckey` take the role of arguments with this query. And as such, they should not be updated on duplicate key entry. To minimize potential errors.
 
-#### gather_save_parameters
+### gather_save_parameters
 
 Functionally the same as `gather_load_parameters`, this is a table agnostic function for gathering values to all of the arguments referenced in `gather_save_query`. Everything defined there must be given a value here. The list is a simple key -> value list, containing argument name and its value.
 
@@ -134,7 +134,7 @@ list(
 )
 ```
 
-### Sanitization
+## Sanitization
 
 Sanitization of loaded data is the second key thing handled by category items. All of this work is done in the `/datum/category_item/player_setup_item/proc/sanitize_character(sql_load = FALSE)` and `*/proc/sanitize_preferences(sql_load = FALSE)` procs. The name describes which proc is called at which juncture: `sanitize_character` every time the character load procs are called, `sanitize_preferences` every time player global preferences are reloaded.
 
@@ -142,7 +142,7 @@ Sanitization of loaded data is the second key thing handled by category items. A
 
 After that sanitize of all loaded data should be checked for, and potentially old data formats updated to new ones.
 
-### Content Generation & Logic
+## Content Generation & Logic
 
 All editable menu content is generated by category items in the `/datum/category_item/player_setup_item/proc/content(mob/user)` proc. Its output must return a text string. This string is then displayed to the user in a category menu.
 
