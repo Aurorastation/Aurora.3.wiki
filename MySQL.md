@@ -79,5 +79,5 @@ A complete example:
 var/a = "foo";
 var/list/b = list(null, "bar", 1, 4);
 var/DBQuery/query = dbcon.NewQuery("SELECT * FROM ss13_a_table WHERE a = :a: AND b IN :b_list:;")
-query.Execute(list("a" = a, "b" = b))
+query.Execute(list("a" = a, "b_list" = b))
 ```
