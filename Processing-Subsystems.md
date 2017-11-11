@@ -1,4 +1,4 @@
-`processing_objects` is now considered obsolete and should be avoided whenever possible.
+`processing_objects` has been removed, so use of these APIs is now mandatory.
 
 `process()` is now defined at the `/datum` level, as such any datum (sub-)type can be made to process with a processing subsystem.
 
