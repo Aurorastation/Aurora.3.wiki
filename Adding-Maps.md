@@ -1,6 +1,3 @@
-_This article only applies to the `development` branch at the time of writing._
-
-# Adding Maps
 All maps must get their own folder in `/maps`. The map's folder name should be lowercase and not have spaces; this will be the name that the map will be referred to by in the server config. Your DMM files should go _directly_ inside this folder; all DMMs found will be loaded, regardless of name. Maps will be loaded in alphabetical order (A->Z, Z1->...), similar to BYOND. Inside this folder you should create a `code` folder for your map datum and any other map-specific code you may need. Do *not* include the maps, though you probably want to include your code.
 
 Once you have your file structure setup, you need to define a map datum. The map datum is what allows the server to find your map, as well as contains metadata about your map. Generally the map datum should go in a file of the same name as the map in `maps/[your map path]/code/`.
