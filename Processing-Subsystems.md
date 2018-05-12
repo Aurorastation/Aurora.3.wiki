@@ -10,4 +10,4 @@ To stop an object processing, use `STOP_PROCESSING(the_processing_subsystem, you
 
 An object may only be in one processing list at a time, and it may only be in the list once. `START_PROCESSING()` and `STOP_PROCESSING()` will automatically enforce this for you.
 
-Valid processing lists: `SScalamity`, `SSdisposals`, `SSprocessing`, `SSfast_processing`, `SSdisease`, `SSmodifiers`. Generally only `SSprocessing` (2 seconds) and `SSfast_processing` (0.5 seconds) should be used.
+Valid processing lists: `SScalamity`, `SSdisposals`, `SSprocessing`, `SSfast_process`, `SSdisease`, `SSmodifiers`. Generally only `SSprocessing` (2 seconds) and `SSfast_process` (0.5 seconds) should be used.
