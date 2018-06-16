@@ -17,6 +17,8 @@ Example:
 		world << "[src] initialized normally!"
 ```
 
+**Important notice:** sleeping in `Initialize` and `LateInitialize` is not permitted. Doing so would interrupt the game controller's work order. If you need to sleep in Initialize, for example, in cases of pulling large data, you can use a 0-delay timer or `INVOKE_ASYNC`.
+
 ## Initialization Hints ##
 Initialize can return a hint instead of parent (although parent should still be called), allowing for special post-initialization behavior. The following hints are understood.
 
