@@ -12,3 +12,5 @@ Lazy lists are useful for lowering the memory usage of list heavy objects and sh
 | `LAZYCLEARLIST(list)` | Clears `list` via. `Cut()`. If `list` is null, nothing is done. |
 | `UNSETEMPTY(list)` | If `list` has no length, it is nulled out. Otherwise, nothing is done. |
 | `LAZYINITLIST(list)` | If `list` is null, a new list is created and assigned to `list`. |
+| `LAZYSET(list,item,value)` | Sets a item in the list to the value. If `list` is null, a new list is created, the item with the specified value added and assigned to `list`. |
+| `LAZYPICK(list,default)` | Picks a item from list. If the list is empty returns the default. |
