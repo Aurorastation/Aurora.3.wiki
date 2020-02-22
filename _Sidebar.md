@@ -25,3 +25,4 @@ Documentation for less used APIs that are not often needed.
 * [[MySQL|MySQL]]
 * [[Map Datums / Adding Maps|Adding-Maps]]
 * [[Ghost Roles|Ghost-Roles]]
+* [[Dynamic Maps (Away missions)|Dynamic-Maps]]
