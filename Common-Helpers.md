@@ -1,7 +1,7 @@
 There exist a large amount of helpers in code which make the writing of functions easier and more consistent. Helpers should be used whenever they are applicable, over hardcoded duplicate code.
 
 ## IsX Helpers ##
-These can be found in the [code/_macros.dm](https://github.com/Aurorastation/Aurora.3/blob/master/code/_macros.dm) file and encompass almost every common type you would require.
+These can be found in the [code/_macros.dm](/Aurorastation/Aurora.3/blob/master/code/__defines/_macros.dm) file and encompass almost every common type you would require.
 
 For humans specifically, `isspecies` style helpers exist in [code/modules/mob/mob_helpers.dm](https://github.com/Aurorastation/Aurora.3/blob/development/code/modules/mob/mob_helpers.dm) file. These allow for easy checking of a carbon/human mob's species.
 
