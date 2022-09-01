@@ -50,7 +50,7 @@ You will now need to map at least one, and possibly several, shuttle landmarks. 
 	base_area = preferred_area
 	base_turf = preferred_turf
 ```
-Then position this landmark somewhere on the map. The location matters: as the shuttle moves, its location relative to its initial `current_location` landmark will be preserved (relative to the landmark it's at). Usually that means you can place it somewhere inside the shuttle, but in delicate docking setups you may need to carefully place several landmarks in precise positions.
+Then position this landmark somewhere on the map. The location matters: as the shuttle moves, its location relative to its initial `current_location` landmark will be preserved (relative to the landmark it's at). Usually that means you can place it somewhere inside or outside the shuttle, ideally on its main external airlock or next to it so the shuttle can better take advantage of already mapped in docking ports. In delicate docking setups you may need to carefully place several landmarks in precise positions.
 
 The `base_turf` and `base_area` variables are the turf and area types you wish to have spawn there when your shuttle leaves. On other landmarks you can arrange for them to be autoset, but for this first one you should specify them explicitly. The name is player-facing.
 
