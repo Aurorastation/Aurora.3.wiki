@@ -28,3 +28,4 @@ Documentation for less used APIs that are not often needed.
 * [[Ghost Roles|Ghost-Roles]]
 * [[Dynamic Maps (Away missions)|Dynamic-Maps]]
 * [[Shuttle Mapping|Shuttle-Mapping]]
+* [[Cargo Items|Cargo-Items]]
