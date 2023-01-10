@@ -2,8 +2,8 @@ Singletons, full type being `/datum/singleton`, are a class of lazy-initialized 
 unique by type.
 
 Let's unpack a little:
-* **Lazy-initialized**: a decl of a given type does not exist until it has first been queried. After that, it will remain alive in the game world.
-* **Global singleton**: a **single** instance of every decl subtype should exist at any one time. This instance is shared between all users.
+* **Lazy-initialized**: a singleton of a given type does not exist until it has first been queried. After that, it will remain alive in the game world.
+* **Global singleton**: a **single** instance of every singleton subtype should exist at any one time. This instance is shared between all users.
 * **Unique by type**: the "name" of a singleton is its full type. As mentioned before, no more than one instance of any singleton type should exist.
 
 ## Basic Usage
@@ -20,7 +20,7 @@ As said, this class gets created once we first query for it. To do so, we simply
 
 ```dm
 /proc/main()
-	var/singleton/my_singleton/s = GET_SINGLETON(/decl/my_singleton)
+	var/singleton/my_singleton/s = GET_SINGLETON(/singleton/my_singleton)
 	world << s.a // will print "4"
 ```
 
