@@ -19,7 +19,7 @@ It is possible to specify a specific outfit based on the species of the mob.
 Use the variable `species_outfits` for this purpose.
 For example:
 ```
-species_outfits = list("Tajara"=/datum/outfit/nt/admin/ccia/cat, "Unathi"=/datum/outfit/nt/admin/ccia/ligger)
+species_outfits = list("Tajara"=/datum/outfit/nt/admin/ccia/tajara, "Unathi"=/datum/outfit/nt/admin/ccia/unathi)
 ```
 
 ### Changing the faction (human mobs only)
