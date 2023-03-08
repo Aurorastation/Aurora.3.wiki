@@ -34,7 +34,7 @@ Each area should have (including the things above):
 * Under compartmentalizing emergency should preferably be full steel tiles. Hatched markings as well, if it fits the area.
 * Under full windows should be full plasteel tiles.
 
-## Faults
+## Errors
 * Do not put ramps under doors.
 * Do not put multiple objects on the same wall if the overlap is visible from both sides.
 * Do not map wires, pipes, or disposals under walls or windows, unless it is impossible to avoid. Map them through doorways.
