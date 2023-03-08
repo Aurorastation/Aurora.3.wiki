@@ -6,7 +6,7 @@ A collection of standards and guidelines applied to the GitHub work environment.
 ### Common API Documentation
 Documentation regarding common APIs which speed up feature implementation and should be known by all coders.
 * [[Atom Initialization|Atom-Initialization]]
-* [[Garbage, qdel, and Destroy|Garbage,-qdel,-and-Destroy]]
+* [[Garbage, Queued Deletion, and Destroy|Garbage,-qdel,-and-Destroy]]
 * [[Callbacks|Callbacks]]
 * [[Timers|Timers]]
 * [[Lazy Lists|Lazy-Lists]]
@@ -20,7 +20,6 @@ Documentation regarding common APIs which speed up feature implementation and sh
 Documentation for less used APIs that are not often needed.
 * [[Preferences|Preferences]]
 * [[MySQL|MySQL]]
-* [[Map Datums / Adding Maps|Adding-Maps]]
 * [[Ghost Roles|Ghost-Roles]]
 * [[Cargo Items|Cargo-Items]]
 
