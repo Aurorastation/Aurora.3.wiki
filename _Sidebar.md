@@ -26,7 +26,6 @@ Documentation for less used APIs that are not often needed.
 * [[Shuttle Mapping|Shuttle-Mapping]]
 * [[Cargo Items|Cargo-Items]]
 
-
 ### Subsystems
 Documentation regarding our implementation of StonedMC (SMC).
 * [[MC Status Panel|MC-Status-Panel]]
