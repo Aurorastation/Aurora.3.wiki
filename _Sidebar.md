@@ -19,7 +19,7 @@ Documentation regarding our implementation of StonedMC (SMC).
 ### Standards
 A collection of standards and guidelines applied to the GitHub work environment.
 * [Contribution and Code Standards](../tree/master/.github/CONTRIBUTING.md)
-* [Mapping|Mapping]
+* [[Mapping|Mapping]]
 
 ### Less Common APIs
 Documentation for less used APIs that are not often needed.
