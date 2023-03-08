@@ -1,3 +1,8 @@
+### Standards
+A collection of standards and guidelines applied to the GitHub work environment.
+* [Contribution and Code Standards](../tree/master/.github/CONTRIBUTING.md)
+* [[Mapping|Mapping]]
+
 ### Common API Documentation
 Documentation regarding common APIs which speed up feature implementation and should be known by all coders.
 * [[Atom Initialization|Atom-Initialization]]
@@ -11,16 +16,6 @@ Documentation regarding common APIs which speed up feature implementation and sh
 * [[Global Listeners|Global-Listeners]]
 * [[Singletons|Singletons]]
 
-### Subsystems
-Documentation regarding our implementation of StonedMC (SMC).
-* [[MC Status Panel|MC-Status-Panel]]
-* [[Subsystem List|Subsystem-List]]
-
-### Standards
-A collection of standards and guidelines applied to the GitHub work environment.
-* [Contribution and Code Standards](../tree/master/.github/CONTRIBUTING.md)
-* [[Mapping|Mapping]]
-
 ### Less Common APIs
 Documentation for less used APIs that are not often needed.
 * [[Preferences|Preferences]]
@@ -30,3 +25,9 @@ Documentation for less used APIs that are not often needed.
 * [[Dynamic Maps (Away missions)|Dynamic-Maps]]
 * [[Shuttle Mapping|Shuttle-Mapping]]
 * [[Cargo Items|Cargo-Items]]
+
+
+### Subsystems
+Documentation regarding our implementation of StonedMC (SMC).
+* [[MC Status Panel|MC-Status-Panel]]
+* [[Subsystem List|Subsystem-List]]
