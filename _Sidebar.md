@@ -1,4 +1,4 @@
-### Standards
+### Standards and Guidelines
 A collection of standards and guidelines applied to the GitHub work environment.
 * [Contribution and Code Standards](../tree/master/.github/CONTRIBUTING.md)
 * [[Mapping|Mapping]]
@@ -23,7 +23,6 @@ Documentation for less used APIs that are not often needed.
 * [[Map Datums / Adding Maps|Adding-Maps]]
 * [[Ghost Roles|Ghost-Roles]]
 * [[Dynamic Maps (Away missions)|Dynamic-Maps]]
-* [[Shuttle Mapping|Shuttle-Mapping]]
 * [[Cargo Items|Cargo-Items]]
 
 ### Subsystems
