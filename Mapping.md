@@ -7,26 +7,26 @@ This page is intended to help you with mapping and how to map.
 * **[Optional]** = You can do this.
 
 ## Basics
-Each room should have (minimum):
-* 1 APC **[Mandatory]**
-* 1 air alarm **[Mandatory]**
-* 1 vent **[Mandatory]**
-* 1 scrubber **[Mandatory]**
-* 1 fire alarm **[Mandatory]**
-* Adequate and fitting light sources **[Mandatory]**
-* A light switch **[Optional]**
-* 1 camera **[Mandatory]**
-* 1 disposal **[Optional]**
-* Emergency shutters on airlocks **[Mandatory]**
-* 1 holopad **[Optional]**
+Each room should have:
+* 1 APC _(maximum)_ **[Mandatory]**
+* 1 air alarm _(minimum)_ **[Mandatory]**
+* 1 vent _(minimum)_ **[Mandatory]**
+* 1 scrubber _(minimum)_ **[Mandatory]**
+* 1 fire alarm _(minimum)_ **[Mandatory]**
+* 1 light sources _(minimum)_ **[Mandatory]**
+* 1 light switch _(minimum)_ **[Optional]**
+* 1 camera _(minimum)_ **[Mandatory]**
+* 1 disposal _(minimum)_ **[Optional]**
+* 1 holopad _(maximum)_ **[Optional]**
+* Emergency shutters on all airlocks **[Mandatory]**
 
-Each area should have (minimum, including the things above):
-* 1 wall mounted radio
-* 1 requests console
-* 1 news console
-* 1 fire extinguisher
-* 1 emergency closet
-* 1 ringer terminal and button to ring it
+Each area should have (including the things above):
+* 1 wall mounted radio _(minimum)_ **[Mandatory]**
+* 1 requests console _(minimum)_ **[Mandatory]**
+* 1 news console _(minimum)_ **[Mandatory]**
+* 1 fire extinguisher _(minimum)_ **[Mandatory]**
+* 1 emergency closet _(minimum)_ **[Mandatory]**
+* 1 ringer terminal and button to ring it _(maximum)_ **[Optional]**
 * Emergency shutters to compartmentalize a bigger area
 
 ## Advanced
