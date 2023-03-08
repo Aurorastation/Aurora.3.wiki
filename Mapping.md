@@ -22,12 +22,14 @@ Each room should have:
 
 Each area should have (including the things above):
 * 1 wall mounted radio _(minimum)_ **[Mandatory]**
-* 1 requests console _(minimum)_ **[Mandatory]**
 * 1 news console _(minimum)_ **[Mandatory]**
 * 1 fire extinguisher _(minimum)_ **[Mandatory]**
 * 1 emergency closet _(minimum)_ **[Mandatory]**
-* 1 ringer terminal and button to ring it _(maximum)_ **[Optional]**
 * Emergency shutters to compartmentalize a bigger area
+
+Each section should have:
+* 1 requests console _(minimum)_ **[Mandatory]**
+* 1 ringer terminal and button to ring it _(maximum)_ **[Optional]**
 
 ## Advanced
 * Under doors should preferably be full steel tiles. Hatched markings as well, if it fits the area.
