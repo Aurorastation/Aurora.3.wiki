@@ -7,8 +7,8 @@ If you find anything missing, feel free to request that it be added in the issue
 
 Any questions can be asked [on the forums](https://forums.aurorastation.org) or over in coding channel of our public Discord (link can be found ingame or over at the forums).
 
-# General Github Rules
-The rules are short and sweet. The main thing to make note of is that the Github is primarily a tool for the development team to track issues with the code and code development itself. It is **not** for feature suggestions, extensive non-technical talk, nor a place to discuss community policy at. There are other places for those things. The rules will reflect this key mentality.
+# General GitHub Rules
+The rules are short and sweet. The main thing to make note of is that the GitHub is primarily a tool for the development team to track issues with the code and code development itself. It is **not** for feature suggestions, extensive non-technical talk, nor a place to discuss community policy at. There are other places for those things. The rules will reflect this key mentality.
 
 * Only report bugs and code issues. Feature requests and so forth belong in [the suggestions forum](https://forums.aurorastation.org/viewforum.php?f=18).
 * Development branch is for new features, master branch is for bugfixes. Exceptions on a case-by-case basis.
