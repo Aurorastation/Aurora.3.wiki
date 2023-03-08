@@ -17,10 +17,11 @@ Documentation regarding our implementation of StonedMC (SMC).
 * [[Subsystem List|Subsystem-List]]
 
 ### Standards
-A collection of standards and guidelines applied to the Github work environment.
+A collection of standards and guidelines applied to the GitHub work environment.
 * [Contribution and Code Standards](../tree/master/.github/CONTRIBUTING.md)
+* [Mapping|Mapping]
 
-### Less common APIs
+### Less Common APIs
 Documentation for less used APIs that are not often needed.
 * [[Preferences|Preferences]]
 * [[MySQL|MySQL]]
