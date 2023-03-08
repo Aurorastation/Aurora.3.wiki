@@ -1,5 +1,7 @@
 This page is intended to help you with mapping and how to map.
 
+For shuttle mapping, see: [[Shuttle Mapping|Shuttle-Mapping]]
+
 ## Glossary
 
 * **[Mandatory]** = You have to do this.
