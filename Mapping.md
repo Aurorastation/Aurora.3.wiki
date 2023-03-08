@@ -20,7 +20,7 @@ Each room should have:
 * 1 holopad _(maximum)_ **[Optional]**
 * Emergency shutters on all airlocks **[Mandatory]**
 
-Each area should have (including the things above):
+Each area should have:
 * 1 wall mounted radio _(minimum)_ **[Mandatory]**
 * 1 news console _(minimum)_ **[Mandatory]**
 * 1 fire extinguisher _(minimum)_ **[Mandatory]**
