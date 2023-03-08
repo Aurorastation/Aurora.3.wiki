@@ -1,6 +1,12 @@
 This page is intended to help you with mapping and how to map.
 
+Note that this guide does not apply to intentionally decrepit maps or areas.
+***
+For adding maps, see: [[Adding Maps|Adding-Maps]]
+
 For shuttle mapping, see: [[Shuttle Mapping|Shuttle-Mapping]]
+
+For away site, ship, and ruin mapping, see: [[Away Site/Ship/Ruins Guidelines|https://forums.aurorastation.org/topic/17842-away-siteshipruins-guidelines]] and [[Away Site Mapping And You!|https://forums.aurorastation.org/topic/17329-away-site-mapping-and-you]]
 
 ## Glossary
 
