@@ -22,10 +22,13 @@ Documentation for less used APIs that are not often needed.
 * [[MySQL|MySQL]]
 * [[Map Datums / Adding Maps|Adding-Maps]]
 * [[Ghost Roles|Ghost-Roles]]
-* [[Dynamic Maps (Away missions)|Dynamic-Maps]]
 * [[Cargo Items|Cargo-Items]]
 
 ### Subsystems
 Documentation regarding our implementation of StonedMC (SMC).
 * [[MC Status Panel|MC-Status-Panel]]
 * [[Subsystem List|Subsystem-List]]
+
+### Decrepit
+Decrepit or unused systems.
+* [[Dynamic Maps|Dynamic-Maps]] (Not to be confused with the newer away mission implementation.)
