@@ -21,7 +21,7 @@ For away site, ship, and ruin mapping, see: [[Away Site/Ship/Ruins Guidelines|ht
 * **[Optional]** = You can do this.
 * **Room** = Self explanatory.
 * **Area** = A room and its connecting hallways.
-* **Section** = A section as in a collection of areas. Usually a department.
+* **Section** = A collection of areas. Usually a department.
 
 ## Rooms, Areas, and Sections
 Rooms, areas, and sections are what commonly make up a map.
