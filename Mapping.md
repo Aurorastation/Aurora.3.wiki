@@ -6,7 +6,7 @@
 
 This page is intended to help you with mapping and how to map.
 
-Note that this guide does not apply to intentionally decrepit maps or areas.
+Note that this guide does not apply to intentionally decrepit mapping.
 ***
 For adding maps, see: [[Adding Maps|Adding-Maps]]
 
