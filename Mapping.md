@@ -26,28 +26,30 @@ For away site, ship, and ruin mapping, see: [[Away Site/Ship/Ruins Guidelines|ht
 ## Rooms, Areas, and Sections
 Rooms, areas, and sections are what commonly make up a map.
 
+Unless otherwise stated, you can add as many of the below components as you want.
+
 Each room should have:
 * 1 APC _(maximum)_ **[Mandatory]**
-* 1 air alarm _(minimum)_ **[Mandatory]**
-* 1 vent _(minimum)_ **[Mandatory]**
-* 1 scrubber _(minimum)_ **[Mandatory]**
-* 1 fire alarm _(minimum)_ **[Mandatory]**
-* 1 light sources _(minimum)_ **[Mandatory]**
-* 1 light switch _(minimum)_ **[Optional]**
-* 1 camera _(minimum)_ **[Mandatory]**
-* 1 disposal _(minimum)_ **[Optional]**
+* 1 air alarm **[Mandatory]**
+* 1 vent **[Mandatory]**
+* 1 scrubber **[Mandatory]**
+* 1 fire alarm **[Mandatory]**
+* 1 light sources **[Mandatory]**
+* 1 light switch **[Optional]**
+* 1 camera **[Mandatory]**
+* 1 disposal **[Optional]**
 * 1 holopad _(maximum)_ **[Optional]**
 * Emergency shutters on all airlocks **[Mandatory]**
 
 Each area should have:
-* 1 wall mounted radio _(minimum)_ **[Mandatory]**
-* 1 news console _(minimum)_ **[Mandatory]**
-* 1 fire extinguisher _(minimum)_ **[Mandatory]**
-* 1 emergency closet _(minimum)_ **[Mandatory]**
+* 1 wall mounted radio **[Mandatory]**
+* 1 news console**[Mandatory]**
+* 1 fire extinguisher **[Mandatory]**
+* 1 emergency closet **[Mandatory]**
 * Emergency shutters to compartmentalize a bigger area
 
 Each section should have:
-* 1 requests console _(minimum)_ **[Mandatory]**
+* 1 requests console **[Mandatory]**
 * 1 ringer terminal and button to ring it _(maximum)_ **[Optional]**
 
 ## Visual
