@@ -11,4 +11,4 @@ Any questions can be asked [on the forums](https://forums.aurorastation.org) or 
 The rules are short and sweet. The main thing to make note of is that the GitHub is primarily a tool for the development team to track issues with the code and code development itself. It is **not** for feature suggestions, extensive non-technical talk, nor a place to discuss community policy at. There are other places for those things. The rules will reflect this key mentality.
 
 * Only report bugs and code issues. Feature requests and so forth belong in [the suggestions forum](https://forums.aurorastation.org/viewforum.php?f=18).
-* No excessive memeing. Bad reports will be closed, "meme PRs" are not welcome. Funny branch and commit names are completely fair, but please don't clutter the workplace with excessive shenanigans.
+* No excessive memeing. Joke PRs are not welcome. Bad or incomplete reports will be closed. Branch and commit names are completely fair, but please don't clutter the workplace with excessive shenanigans.
