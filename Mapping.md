@@ -17,7 +17,7 @@ For away site, ship, and ruin mapping, see: [[Away Site/Ship/Ruins Guidelines|ht
 * **Area** = A room and its connecting hallways.
 * **Section** = A section as in a collection of areas. Can also be considered a department.
 
-## Basics
+## Rooms, Areas, and Sections
 Each room should have:
 * 1 APC _(maximum)_ **[Mandatory]**
 * 1 air alarm _(minimum)_ **[Mandatory]**
@@ -42,7 +42,7 @@ Each section should have:
 * 1 requests console _(minimum)_ **[Mandatory]**
 * 1 ringer terminal and button to ring it _(maximum)_ **[Optional]**
 
-## Advanced
+## Visual
 * Under doors should preferably be full steel tiles. Hatched markings as well, if it fits the area.
 * Under compartmentalizing emergency should preferably be full steel tiles. Hatched markings as well, if it fits the area.
 * Under full windows should be full plasteel tiles.
