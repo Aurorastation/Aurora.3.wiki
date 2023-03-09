@@ -18,6 +18,8 @@ For away site, ship, and ruin mapping, see: [[Away Site/Ship/Ruins Guidelines|ht
 * **Section** = A section as in a collection of areas. Usually a department.
 
 ## Rooms, Areas, and Sections
+Rooms, areas, and sections are what commonly make up a map.
+
 Each room should have:
 * 1 APC _(maximum)_ **[Mandatory]**
 * 1 air alarm _(minimum)_ **[Mandatory]**
@@ -43,6 +45,7 @@ Each section should have:
 * 1 ringer terminal and button to ring it _(maximum)_ **[Optional]**
 
 ## Visual
+The visual of a map is important to consider as it helps keep a coherent look.
 * Under doors should preferably be full steel tiles. Hatched markings as well, if it fits the area.
 * Under compartmentalizing emergency should preferably be full steel tiles. Hatched markings as well, if it fits the area.
 * Under full windows should be full plasteel tiles.
