@@ -51,3 +51,5 @@ Each section should have:
 * Do not use wires with the variables `d1` or `d2` set.
 * Do not map things into lockers if it can be avoided. Code the items into the locker instead.
 * Do not map things in eachother, such as a light fixture and a camera on the same wall, or a light fixture inside a blast door.
+* Do not map two decals as a corner. Use the dedicated corner decals.
+* Do not map the weapon impact map hints outside of walls.
