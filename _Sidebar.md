@@ -1,6 +1,6 @@
 ### Standards and Guidelines
 A collection of standards and guidelines applied to the GitHub work environment.
-* [Contribution and Code Standards](../tree/master/.github/CONTRIBUTING.md)
+* [Contribution- and Code Standards](../tree/master/.github/CONTRIBUTING.md)
 * [[Mapping|Mapping]]
 
 ### Common API Documentation
