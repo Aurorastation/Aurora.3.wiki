@@ -1,3 +1,9 @@
+> Table of Contents
+> 1. [[Glossary|Mapping#glossary]]
+> 2. [[Rooms, Areas, and Sections|Mapping#rooms-areas-and-sections]]
+> 3. [[Visual|Mapping#visual]]
+> 4. [[Errors|Mapping#errors]]
+
 This page is intended to help you with mapping and how to map.
 
 Note that this guide does not apply to intentionally decrepit maps or areas.
