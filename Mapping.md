@@ -13,8 +13,8 @@ For away site, ship, and ruin mapping, see: [[Away Site/Ship/Ruins Guidelines|ht
 * **[Mandatory]** = You have to do this.
 * **[Recommended]** = You should do this.
 * **[Optional]** = You can do this.
-* **Room** = A room. Self explanatory.
-* **Area** = A room and its connecting hallway.
+* **Room** = Self explanatory.
+* **Area** = A room and its connecting hallways.
 * **Section** = A section as in a collection of areas. Can also be considered a department.
 
 ## Basics
