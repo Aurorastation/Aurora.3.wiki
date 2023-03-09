@@ -1,0 +1,58 @@
+This page is intended to help you with mapping and how to map.
+
+Note that this guide does not apply to intentionally decrepit maps or areas.
+***
+For adding maps, see: [[Adding Maps|Adding-Maps]]
+
+For shuttle mapping, see: [[Shuttle Mapping|Shuttle-Mapping]]
+
+For away site, ship, and ruin mapping, see: [[Away Site/Ship/Ruins Guidelines|https://forums.aurorastation.org/topic/17842-away-siteshipruins-guidelines]] and [[Away Site Mapping And You!|https://forums.aurorastation.org/topic/17329-away-site-mapping-and-you]]
+
+## Glossary
+
+* **[Mandatory]** = You have to do this.
+* **[Recommended]** = You should do this.
+* **[Optional]** = You can do this.
+* **Room** = A room. Self explanatory.
+* **Area** = A room and its connecting hallway.
+* **Section** = A section as in a collection of areas. Can also be considered a department.
+
+## Basics
+Each room should have:
+* 1 APC _(maximum)_ **[Mandatory]**
+* 1 air alarm _(minimum)_ **[Mandatory]**
+* 1 vent _(minimum)_ **[Mandatory]**
+* 1 scrubber _(minimum)_ **[Mandatory]**
+* 1 fire alarm _(minimum)_ **[Mandatory]**
+* 1 light sources _(minimum)_ **[Mandatory]**
+* 1 light switch _(minimum)_ **[Optional]**
+* 1 camera _(minimum)_ **[Mandatory]**
+* 1 disposal _(minimum)_ **[Optional]**
+* 1 holopad _(maximum)_ **[Optional]**
+* Emergency shutters on all airlocks **[Mandatory]**
+
+Each area should have:
+* 1 wall mounted radio _(minimum)_ **[Mandatory]**
+* 1 news console _(minimum)_ **[Mandatory]**
+* 1 fire extinguisher _(minimum)_ **[Mandatory]**
+* 1 emergency closet _(minimum)_ **[Mandatory]**
+* Emergency shutters to compartmentalize a bigger area
+
+Each section should have:
+* 1 requests console _(minimum)_ **[Mandatory]**
+* 1 ringer terminal and button to ring it _(maximum)_ **[Optional]**
+
+## Advanced
+* Under doors should preferably be full steel tiles. Hatched markings as well, if it fits the area.
+* Under compartmentalizing emergency should preferably be full steel tiles. Hatched markings as well, if it fits the area.
+* Under full windows should be full plasteel tiles.
+
+## Errors
+* Do not put ramps under doors.
+* Do not put multiple objects on the same wall if the overlap is visible from both sides.
+* Do not map wires, pipes, or disposals under walls or windows, unless it is impossible to avoid. Map them through doorways.
+* Do not use wires with the variables `d1` or `d2` set.
+* Do not map things into lockers if it can be avoided. Code the items into the locker instead.
+* Do not map things in eachother, such as a light fixture and a camera on the same wall, or a light fixture inside a blast door.
+* Do not map two decals as a corner. Use the dedicated corner decals.
+* Do not map the weapon impact map hints outside of walls.
