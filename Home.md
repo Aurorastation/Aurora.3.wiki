@@ -1,4 +1,4 @@
-# Welcome to the Aurora.3 wiki!
+# Welcome to the Aurora.3 Wiki
 Aurora.3 is the third iteration of the [Aurorastation](https://aurorastation.org) SS13 community's codebase.
 
 This wiki exists to contain a lot of the common knowledge which is strewn about in various documentation files and code files. Its purpose is to document all common coding APIs, and some of the more specific ones as well. We hope that you find it helpful!
