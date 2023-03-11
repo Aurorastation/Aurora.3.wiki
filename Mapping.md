@@ -69,3 +69,4 @@ The visual of a map is important to consider as it helps keep a coherent look.
 * Do not map the weapon impact map hints outside of walls.
 * Do not map vents or scrubbers under objects, unless it is impossible to avoid.
 * Do not overuse floor decals (specifically splines and similarly). It makes it harder to change things when remapping and it can make the visuals cluttered.
+* Do not map floor decals under doors (except for hatched decals, if it fits the area).
