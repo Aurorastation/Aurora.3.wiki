@@ -67,3 +67,4 @@ The visual of a map is important to consider as it helps keep a coherent look.
 * Do not map things in eachother, such as a light fixture and a camera on the same wall, or a light fixture inside a blast door.
 * Do not map two decals as a corner. Use the dedicated corner decals.
 * Do not map the weapon impact map hints outside of walls.
+* Do not map vents or scrubbers under objects, unless it is impossible to avoid.
