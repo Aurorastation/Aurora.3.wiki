@@ -43,7 +43,7 @@ Each room should have:
 
 Each area should have:
 * 1 wall mounted radio **[Mandatory]**
-* 1 news console**[Mandatory]**
+* 1 news console **[Mandatory]**
 * 1 fire extinguisher **[Mandatory]**
 * 1 emergency closet **[Mandatory]**
 * Emergency shutters to compartmentalize a bigger area
