@@ -1,7 +1,7 @@
 > Table of Contents
 > 1. [[Glossary|Mapping#glossary]]
 > 2. [[Rooms, Areas, and Sections|Mapping#rooms-areas-and-sections]]
-> 3. [[Visual|Mapping#visual]]
+> 3. [[Visuals|Mapping#visuals]]
 > 4. [[Errors|Mapping#errors]]
 
 This page is intended to help you with mapping and how to map.
@@ -52,8 +52,8 @@ Each section should have:
 * 1 requests console **[Mandatory]**
 * 1 ringer terminal and button to ring it _(maximum)_ **[Optional]**
 
-## Visual
-The visual of a map is important to consider as it helps keep a coherent look.
+## Visuals
+The visuals of a map is important to consider as it helps keep a coherent look.
 * Under doors should preferably be full steel tiles. Hatched markings as well, if it fits the area.
 * Under emergency shutters (e.g. in hallways) should preferably be full steel tiles. Hatched markings as well, if it fits the area.
 * Under full windows should be full plasteel tiles.
