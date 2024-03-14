@@ -1,5 +1,5 @@
 ### Standards and Guidelines
-A collection of standards and guidelines applied to the GitHub work environment.
+A collection of standards and guidelines applied to the codebase.
 * [Contribution- and Code Standards](../tree/master/.github/CONTRIBUTING.md)
 * [[Mapping|Mapping]]
 
