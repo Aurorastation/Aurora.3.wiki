@@ -6,7 +6,7 @@
 
 This page is intended to help you with mapping and how to map.
 
-Note that this guide does not apply to intentionally decrepit mapping.
+Note that this guide does not apply to intentionally decrepit maps.
 ***
 For adding maps, see: [[Adding Maps|Adding-Maps]]
 
@@ -55,18 +55,18 @@ Each section should have:
 ## Visual
 The visual of a map is important to consider as it helps keep a coherent look.
 * Under doors should preferably be full steel tiles. Hatched markings as well, if it fits the area.
-* Under compartmentalizing emergency should preferably be full steel tiles. Hatched markings as well, if it fits the area.
+* Under emergency shutters (e.g. in hallways) should preferably be full steel tiles. Hatched markings as well, if it fits the area.
 * Under full windows should be full plasteel tiles.
 
 ## Errors
-* Do not put ramps under doors.
+* Do not put stairs or ramps under doors.
 * Do not put multiple objects on the same wall if the overlap is visible from both sides.
 * Do not map wires, pipes, or disposals under walls or windows, unless it is impossible to avoid. Map them through doorways.
-* Do not use wires with the variables `d1` or `d2` set.
+* Do not use wires with the variables `d1` or `d2` nor the `dir` set.
 * Do not map things into lockers if it can be avoided. Code the items into the locker instead.
 * Do not map things in eachother, such as a light fixture and a camera on the same wall, or a light fixture inside a blast door.
 * Do not map two decals as a corner. Use the dedicated corner decals.
-* Do not map the weapon impact map hints outside of walls.
+* Do not map the ship weapon impact map hints outside of walls.
 * Do not map vents or scrubbers under objects, unless it is impossible to avoid.
 * Do not overuse floor decals (specifically splines and similarly). It makes it harder to change things when mapping and it can make the visuals cluttered.
 * Do not map floor decals under doors (except for hatched decals, if it fits the area).
