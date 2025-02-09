@@ -27,7 +27,3 @@ Documentation for less used APIs that are not often needed.
 Documentation regarding our implementation of StonedMC (SMC).
 * [[MC Status Panel|MC-Status-Panel]]
 * [[Subsystem List|Subsystem-List]]
-
-### Decrepit
-Decrepit or unused systems.
-* [[Dynamic Maps|Dynamic-Maps]] (Not to be confused with the newer away mission implementation.)
