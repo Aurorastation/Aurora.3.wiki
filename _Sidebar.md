@@ -21,7 +21,6 @@ Documentation for less used APIs that are not often needed.
 * [[Preferences|Preferences]]
 * [[MySQL|MySQL]]
 * [[Ghost Roles|Ghost-Roles]]
-* [[Cargo Items|Cargo-Items]]
 
 ### Subsystems
 Documentation regarding our implementation of StonedMC (SMC).
