@@ -99,4 +99,5 @@ During the shutdown phase the subsystem does the following:
 Additionally the subsystem contains helper methods for database interaction, safely getting and applying object content and the above two mentioned procs for registering and deregistering tracks.
 
 The subsystem has its own log: `persistence.log`  
-Under "MC" the subsystem shows the count of actively tracked objects during the round.
+Under "MC" the subsystem shows the count of actively tracked objects during the round.  
+Under "MC" > "Globals: Edit"-VV you can filter by "persistence_register" to look at the currently tracked objects and their values.
