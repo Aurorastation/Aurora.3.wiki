@@ -76,6 +76,7 @@ The expiration date has two effects:
 - Register and deregister should not be called multiple times, while the case is handled by the subsystem, it might indicate a flaw in your objects game logic.
 - When an object is hard deleted (`/obj/Destroy()`) it will also get deregistered. This is a technical fallback and should not be relied on if possible.
 - Only objects on the station Z-level are considered by the subsystem. Objects that try to register themselves while they are off-ship or wandered off-ship after registering them will not be saved.
+- When updating the get/apply procs contents of an existing object, you might loose content when you don't load everything provided by the subsystem that has been saved on previous code versions. A workaround is to load the current values and load what has been previously used and handle both values - When saving (get proc), provide only the new [migrated] content to "migrate" the objects previous database version to a new one with the first round after your changes. A follow-up PR should remove the old code handling the previous content version to have a clean implementation at the end.
 
 ## Summary
 
