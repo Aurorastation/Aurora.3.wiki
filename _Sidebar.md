@@ -15,6 +15,7 @@ Documentation regarding common APIs which speed up feature implementation and sh
 * [[Common Helpers|Common-Helpers]]
 * [[Global Listeners|Global-Listeners]]
 * [[Singletons|Singletons]]
+* [[Persistence|Persistence]]
 
 ### Less Common APIs
 Documentation for less used APIs that are not often needed.
