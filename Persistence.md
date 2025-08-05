@@ -1,8 +1,6 @@
-# Persistence
-
 Persistence is the term used for objects that are persistent across rounds, it's managed by the subsystem (SSpersistence).
 
-## Adding new persistent object types
+# Adding new persistent object types
 
 Adding objects (`/obj`) to the persistence subsystem is quite easy.  
 There are four important things that you'll need to use to make an object persistent:
@@ -67,7 +65,7 @@ Override `/obj/proc/persistence_get_content()` and `/obj/proc/persistence_apply_
 Call `SSpersistence.register_track(your_object, player_ckey)` when the object needs to be made persistent.  
 Call `SSpersistence.deregister_track(your_object)` when it no longer needs to be persistent.
 
-## Subsystem inner workings
+# Subsystem inner workings
 
 The persistence subsystem is a regular subsystem that doesn't fire, it primarily only has an initialize and shutdown phase.
 
