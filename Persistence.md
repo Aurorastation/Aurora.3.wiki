@@ -9,9 +9,11 @@ There are four important things that you'll need to use to make an object persis
 - `SSpersistence.register_track(object, ckey)`
 - `SSpersistence.deregister_track(object)`
 
+## Object implementation
+
 The first two procs are empty base implementations in `/obj`.  
-**Your object (e.g. `/obj/item/paper`) needs to override both procs and implement them.**  
-**Here is what to do:**
+Your object (e.g. `/obj/item/paper`) needs to override both procs and implement them.  
+Here is what to do:
 
 `persistence_get_content` is the method that the subsystem uses to save your object at the end of the round.  
 The proc needs to return an associated list of all the things you like to save about your object.  
@@ -39,8 +41,10 @@ E.g. for paper:
 			notice_board.add_papers_from_turf()
 ```
 
-**After implementing the save/load logic, you also need to notify the subsystem aware that your object either now needs to be tracked or it no longer needs to be tracked.**  
-**Here is what to do:**
+# Register/Deregister
+
+After implementing the save/load logic, you also need to notify the subsystem that your object either now needs to be tracked or it no longer needs to be tracked.  
+Here is what to do:
 
 Depending on your object and use case, there needs to be a point where the object starts to get tracked.  
 In the example of papers, it is the moment the paper gets added to a notice board:
@@ -60,7 +64,8 @@ Notes:
 Register and deregister should not be called multiple times, while the case is handled by the subsystem, it might indicate a flaw in your objects game logic.  
 When an object is hard deleted (`/obj/Destroy()`) it will also get deregistered. This is a technical fallback and should not be relied on if possible.
 
-Summary:  
+## Summary
+
 Override `/obj/proc/persistence_get_content()` and `/obj/proc/persistence_apply_content(content, x, y, z)` within your object. Return what you want to save, handle the loading and add your custom logic if needed.  
 Call `SSpersistence.register_track(your_object, player_ckey)` when the object needs to be made persistent.  
 Call `SSpersistence.deregister_track(your_object)` when it no longer needs to be persistent.
