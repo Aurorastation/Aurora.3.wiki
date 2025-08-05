@@ -15,7 +15,7 @@ The first two procs are empty base implementations in `/obj`.
 Your object (e.g. `/obj/item/paper`) needs to override both procs and implement them.  
 Here is what to do:
 
-`persistence_get_content` is the method that the subsystem uses to save your object at the end of the round.  
+`persistence_get_content()` is the method that the subsystem uses to save your object at the end of the round.  
 The proc needs to return an associated list of all the things you like to save about your object.  
 E.g. for paper:  
 ```
@@ -52,7 +52,7 @@ In the example of papers, it is the moment the paper gets added to a notice boar
 // We're in the method that gets called when a paper is added to a notice board
 SSpersistence.register_track(attacking_item, ckey(usr.key)) // attacking_item = The paper, ckey(usr.key) = The user that just added the paper to the board
 ```
-Call the register proc on user driven events (e.g. paper added to board) - The subsystem will register all objects loaded from the database on round start, while technically not an issue, only very specific object use cases should accept a register during the objects init.  
+Call the register proc on user driven events (e.g. paper added to board) - The subsystem will register all objects loaded from the database on round start. While technically not an issue, only very specific objects / use cases should accept a register during the objects init.  
 Note here: The ckey is optional and can be null, which for some objects might be needed. The ckey is used for future moderation purposes and should represent the player that added user generated content - This is not always possible and will/should be considered on any moderation effort. (For example: A player might pin a random paper to a board, that doesn't necessarily makes them responsible for its contents).
 
 Then there is the moment where your object might get removed/deleted - In that case we need to make the subsystem aware of it:
