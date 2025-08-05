@@ -60,9 +60,6 @@ Then there is the moment where your object might get removed/deleted - In that c
 // We're in the method that gets called when a paper is removed from a notice board
 SSpersistence.deregister_track(P) // P = paper
 ```
-Notes:  
-Register and deregister should not be called multiple times, while the case is handled by the subsystem, it might indicate a flaw in your objects game logic.  
-When an object is hard deleted (`/obj/Destroy()`) it will also get deregistered. This is a technical fallback and should not be relied on if possible.
 
 ## Object expiration
 
@@ -73,6 +70,12 @@ Depending on the object type / use case, you can safely override this value for 
 The expiration date has two effects:
 - Objects that have expired will not be instantiated during the round start.
 - Objects that have expired and the expiration date is older then `PERSISTENT_EXPIRATION_CLEANUP_DELAY_DAYS` will be removed from the database permanently during the subsystems init.
+
+## Notes
+
+- Register and deregister should not be called multiple times, while the case is handled by the subsystem, it might indicate a flaw in your objects game logic.
+- When an object is hard deleted (`/obj/Destroy()`) it will also get deregistered. This is a technical fallback and should not be relied on if possible.
+- Only objects on the station Z-level are considered by the subsystem. Objects that try to register themselves while they are off-ship or wandered off-ship after registering them will not be saved.
 
 ## Summary
 
@@ -95,4 +98,5 @@ During the shutdown phase the subsystem does the following:
 
 Additionally the subsystem contains helper methods for database interaction, safely getting and applying object content and the above two mentioned procs for registering and deregistering tracks.
 
-The subsystem has its own log: `persistence.log`.
+The subsystem has its own log: `persistence.log`  
+Under "MC" the subsystem shows the count of actively tracked objects during the round.
