@@ -64,6 +64,16 @@ Notes:
 Register and deregister should not be called multiple times, while the case is handled by the subsystem, it might indicate a flaw in your objects game logic.  
 When an object is hard deleted (`/obj/Destroy()`) it will also get deregistered. This is a technical fallback and should not be relied on if possible.
 
+## Object expiration
+
+Persistent data always needs an expiration date. This date is used to eventually remove stale data and the default is defined by `PERSISTENT_DEFAULT_EXPIRATION_DAYS` (in days). This value is automatically assigned to each object handled by the subsystem.
+
+Depending on the object type / use case, you can safely override this value for your object. To do that, just assign `var/persistance_expiration_time_days` in `/obj/...your_type` a new int value. You can find the default implementation in `/obj`.
+
+The expiration date has two effects:
+- Objects that have expired will not be instantiated during the round start.
+- Objects that have expired and the expiration date is older then `PERSISTENT_EXPIRATION_CLEANUP_DELAY_DAYS` will be removed from the database permanently during the subsystems init.
+
 ## Summary
 
 Override `/obj/proc/persistence_get_content()` and `/obj/proc/persistence_apply_content(content, x, y, z)` within your object. Return what you want to save, handle the loading and add your custom logic if needed.  
