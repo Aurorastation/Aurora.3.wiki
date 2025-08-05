@@ -41,7 +41,7 @@ E.g. for paper:
 			notice_board.add_papers_from_turf()
 ```
 
-# Register/Deregister
+## Register/Deregister
 
 After implementing the save/load logic, you also need to notify the subsystem that your object either now needs to be tracked or it no longer needs to be tracked.  
 Here is what to do:
