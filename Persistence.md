@@ -94,7 +94,7 @@ During the init phase the subsystem does the following:
 
 During the shutdown phase the subsystem does the following:
 - Save new object tracks into the database (tracks that don't have a tracking ID).
-- Update existing tracks.
+- Update existing tracks, if their contents have changed (ckey, content, x-y-z) during the round (also resets their lifespan).
 - Expire tracks that no longer are registered in-game but exist in the database.
 
 Additionally the subsystem contains helper methods for database interaction, safely getting and applying object content and the above two mentioned procs for registering and deregistering tracks.
