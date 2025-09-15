@@ -1,104 +1,123 @@
-Persistence is the term used for objects that are persistent across rounds, it's managed by the subsystem (SSpersistence).
+# Overview
 
-# Adding new persistent object types
+The Persistency Subsystem (often referred to as "persistence" or "persistency") is the framework responsible for preserving data across rounds.
 
-Adding objects (`/obj`) to the persistence subsystem is quite easy.  
-There are four important things that you'll need to use to make an object persistent:
-- `/obj/proc/persistence_get_content()`
-- `/obj/proc/persistence_apply_content(content, x, y, z)`
-- `SSpersistence.register_track(object, ckey)`
-- `SSpersistence.deregister_track(object)`
+With the current implementation, any /obj can be made persistent with minimal effort. Other data types may require additional changes.
 
-## Object implementation
+## Technical Intent
 
-The first two procs are empty base implementations in `/obj`.  
-Your object (e.g. `/obj/item/paper`) needs to override both procs and implement them.  
-Here is what to do:
+**Subsystem:** `SSpersistence`
 
-`persistence_get_content()` is the method that the subsystem uses to save your object at the end of the round.  
-The proc needs to return an associated list of all the things you like to save about your object.  
-E.g. for paper:  
-```
-/obj/item/paper/persistence_get_content()
-	var/list/content = list() // Create an associated list
-	content["title"] = name // Store value one in it
-	content["text"] = info // Store value two in it
-	return content // Return the result back to the subsystem that called the proc
-```
+The subsystem manages all active tracks (objects and data marked for persistence) and handles their saving at round end and restoration at round start.
+It relies on an SQL connection to an existing, migrated database.
 
-`persistence_apply_content(content, x, y, z)` is the method that the subsystem uses to load your object at the start of the round.  
-The proc will be feed your previously saved content and additionally x, y, z coordinates, though, those can possibly be null depending on the use case.  
-E.g. for paper:  
-```
-/obj/item/paper/persistence_apply_content(content, x, y, z)
-	set_content(content["title"], content["text"]) // Process the contents you previously saved
-	src.x = x // Handle coordinates if your object is applicable
-	src.y = y
-	src.z = z
-	for(var/obj/object in loc) // Pin to noticeboard - Additional logic that your object might like to have
-		if(istype(object, /obj/structure/noticeboard))
-			var/obj/structure/noticeboard/notice_board = object
-			notice_board.add_papers_from_turf()
-```
+### Lifecycle
 
-## Register/Deregister
+- **Round Start**
+  - Runs an async cleanup job, removing all tracks that have been expired for more than 30 days (`PERSISTENT_EXPIRATION_CLEANUP_DELAY_DAYS`).
+  - Instantiates saved tracks, applies their content, and registers them.
 
-After implementing the save/load logic, you also need to notify the subsystem that your object either now needs to be tracked or it no longer needs to be tracked.  
-Here is what to do:
+- **Round End**
+  - Processes all active tracks:
+    - New objects → inserted into the DB.
+    - Changed objects → updated in the DB.
+    - Inactive objects → marked as expired.
 
-Depending on your object and use case, there needs to be a point where the object starts to get tracked.  
-In the example of papers, it is the moment the paper gets added to a notice board:
-```
-// We're in the method that gets called when a paper is added to a notice board
-SSpersistence.register_track(attacking_item, ckey(usr.key)) // attacking_item = The paper, ckey(usr.key) = The user that just added the paper to the board
-```
-Call the register proc on user driven events (e.g. paper added to board) - The subsystem will register all objects loaded from the database on round start. While technically not an issue, only very specific objects / use cases should accept a register during the objects init.  
-Note here: The ckey is optional and can be null, which for some objects might be needed. The ckey is used for future moderation purposes and should represent the player that added user generated content - This is not always possible and will/should be considered on any moderation effort. (For example: A player might pin a random paper to a board, that doesn't necessarily makes them responsible for its contents).
+### Logging and Runtime Information
 
-Then there is the moment where your object might get removed/deleted - In that case we need to make the subsystem aware of it:
-```
-// We're in the method that gets called when a paper is removed from a notice board
-SSpersistence.deregister_track(P) // P = paper
+- Dedicated log file: `persistence.log`
+- In MC (Master Controller):
+  - Displays the count of actively tracked objects.
+- In MC > Globals: Edit (VV):
+  - Filter by persistence_register to inspect currently tracked objects and their values.
+
+## /obj
+
+`/obj` is the base type that provides optional persistence functionality.
+
+Key Properties (mostly internal, used by subsystem directly, not type logic)
+
+- Whether the object is actively tracked.
+- Track ID.
+- Persistency author ckey.
+- Default expiration time (PERSISTENT_DEFAULT_EXPIRATION_DAYS = 30).
+
+Extension Points (Implementation for persistent types)
+
+- Two method stubs must be overridden to implement persistence for a new type:
+
+```dm
+/obj/proc/persistence_get_content()
+/obj/proc/persistence_apply_content(content, x, y, z)
 ```
 
-## Object expiration
+- `persistence_get_content()`
+  - Called at round end. Must return an associated list of values to save.  
+  - The list itself can be empty, use case for that for example are some types of trash.
 
-Persistent data always needs an expiration date. This date is used to eventually remove stale data and the default is defined by `PERSISTENT_DEFAULT_EXPIRATION_DAYS` (in days). This value is automatically assigned to each object handled by the subsystem.
+- `persistence_apply_content(content, x, y, z)`
+  - Called at round start. Receives the saved list and spawn coordinates, and must apply them to the object.
+  - Example that need saving depending on the game logic:
+    - name
+    - description
+    - icon_state
+    - icon path
+    - sound file paths
+    - And whatever makes your type special
 
-Depending on the object type / use case, you can safely override this value for your object. To do that, just assign `var/persistance_expiration_time_days` in `/obj/...your_type` a new int value. You can find the default implementation in `/obj`.
+## /obj/item – Persistent Trash
 
-The expiration date has two effects:
-- Objects that have expired will not be instantiated during the round start.
-- Objects that have expired and the expiration date is older then `PERSISTENT_EXPIRATION_CLEANUP_DELAY_DAYS` will be removed from the database permanently during the subsystems init.
+Items (`/obj/item/`) support a special variable: `persistency_considered_trash` (default: `false`)
 
-## Notes
+When set to true, objects (e.g. snack wrappers) automatically become persistent if dropped outside custodial areas and maints (e.g. in hallways).
 
-- Register and deregister should not be called multiple times, while the case is handled by the subsystem, it might indicate a flaw in your objects game logic.
-- When an object is hard deleted (`/obj/Destroy()`) it will also get deregistered. This is a technical fallback and should not be relied on if possible.
-- Only objects on the station Z-level are considered by the subsystem. Objects that try to register themselves while they are off-ship or wandered off-ship after registering them will not be saved.
-- When updating the get/apply procs contents of an existing object, you might loose content when you don't load everything provided by the subsystem that has been saved on previous code versions. A workaround is to load the current values and load what has been previously used and handle both values - When saving (get proc), provide only the new [migrated] content to "migrate" the objects previous database version to a new one with the first round after your changes. A follow-up PR should remove the old code handling the previous content version to have a clean implementation at the end.
+- If the trash is picked up or disposed into custodial areas (area flagged with `AREA_FLAG_PREVENT_PERSISTENT_TRASH`), it is automatically deregistered.
+
+This makes it simple to introduce new persistent trash types without rewriting base logic.
+
+## Adding a New Persistent Type
+
+Content Handling
+
+- Override `/obj/proc/persistence_get_content()`
+  - Return an associated list of values to save.
+- Override `/obj/proc/persistence_apply_content(content, x, y, z)`
+  - Apply saved values (name, desc, sounds, icon state, etc.) and set coordinates.
+
+Expiration
+
+- Override `persistence_expiration_time_days` if needed.
+- Use with caution—longer expiration times increase runtime object counts.
+- Expired tracks are skipped at round start and later deleted during cleanup.
+
+Registration / Deregistration
+
+- Call `SSpersistence.register_track(object, ckey)` when your object should be tracked.
+  - Example: Papers get registered when pinned to a notice board.
+  - The ckey should represent the player causing the register event if applicable
+    - Depending on game logic and use case, the ckey might not be viable for moderation purposes, hearts and minds.
+  - Only objects on the main map level (Horizon) get tracked. Persistency is not support for away sites or shuttle away from the ship.
+- Call `SSpersistence.deregister_track(object)` when tracking should stop.
+  - Example: Papers get deregistered when unpinned.
+  - Note: `SSpersistence.deregister_track` will be called when the object gets deleted (`/obj/Destroy()`) - Do not rely on this use case if possible, this is a technical fallback primarily.
+
+Saved content versioning considerations
+
+- When updating get/apply procs of existing persistent types:
+  - Old content may be lost if not handled in apply/get.
+  - Recommended approach:
+    - Load both old and new formats (contents of the list).
+    - On save, only persist the new format (migrates data forward).
+    - In a follow-up PR, remove old format handling.
 
 ## Summary
 
-Override `/obj/proc/persistence_get_content()` and `/obj/proc/persistence_apply_content(content, x, y, z)` within your object. Return what you want to save, handle the loading and add your custom logic if needed.  
-Call `SSpersistence.register_track(your_object, player_ckey)` when the object needs to be made persistent.  
-Call `SSpersistence.deregister_track(your_object)` when it no longer needs to be persistent.
+To add persistence to a new object type:
 
-# Subsystem inner workings
-
-The persistence subsystem is a regular subsystem that doesn't fire, it primarily only has an initialize and shutdown phase.
-
-During the init phase the subsystem does the following:
-- Clean the database of objects that have expired and passed the additional delete threshhold.
-- Load all non-expired data from the database and instantiate them (create objects, apply data, register them).
-
-During the shutdown phase the subsystem does the following:
-- Save new object tracks into the database (tracks that don't have a tracking ID).
-- Update existing tracks, if their contents have changed (ckey, content, x-y-z) during the round (also resets their lifespan).
-- Expire tracks that no longer are registered in-game but exist in the database.
-
-Additionally the subsystem contains helper methods for database interaction, safely getting and applying object content and the above two mentioned procs for registering and deregistering tracks.
-
-The subsystem has its own log: `persistence.log`  
-Under "MC" the subsystem shows the count of actively tracked objects during the round.  
-Under "MC" > "Globals: Edit"-VV you can filter by "persistence_register" to look at the currently tracked objects and their values.
+- Override:
+  - `/obj/proc/persistence_get_content()` → return saved data.
+  - `/obj/proc/persistence_apply_content(content, x, y, z)` → apply saved data.
+- Add registration/deregistration logic.
+- Adjust expiration time only if necessary.
+- Be mindful of migration when updating existing persistent types.
+- *A good example to look into would be the "papers on notice boards" implementation.*
