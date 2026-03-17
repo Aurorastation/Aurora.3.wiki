@@ -1,3 +1,8 @@
+> [!WARNING]
+> The subsystem is currently undergoing major refactoring and changes.  
+> This page as a result may be currently not up-to-date.  
+> Ask the dev team if things don't add up.
+
 # Overview
 
 The Persistency Subsystem (often referred to as "persistence" or "persistency") is the framework responsible for preserving data across rounds.
