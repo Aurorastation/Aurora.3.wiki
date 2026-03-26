@@ -2,7 +2,7 @@
 A collection of standards and guidelines applied to the codebase.
 * [Contribution- and Code Standards](../tree/master/.github/CONTRIBUTING.md)
 * [[Mapping|Mapping]]
-* [[Restricted-Features-and-Permanent-Vetoes]]
+* [[Restricted Features and Permanent Vetoes|Restricted-Features-and-Permanent-Vetoes]]
 
 ### Common API Documentation
 Documentation regarding common APIs which speed up feature implementation and should be known by all coders.
