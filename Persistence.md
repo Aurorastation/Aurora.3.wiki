@@ -134,6 +134,28 @@ The macros needed to create the type defines can be found in:
 The type definition themselves go into:  
 `code\__DEFINES\persistence\types.dm`
 
+Generics, history and character types feature different procs to be saved and retrieved.  
+Each proc is documented in the subsystem.
+
+Generics mainly have:
+
+- `SSpersistence.genericSave`
+- `SSpersistence.genericLoad`
+
+History (and the extended version characters) have a couple more:
+
+- `historyAddRecord`
+- `historyAddCharacterRecord`
+- `historyGetLastRecord`
+- `historyGetLastRecords`
+- `historyGetAllRecords`
+- `historyGetLastRecordForAllAttributes`
+- `historyGetLastRecordsForAllAttributes`
+- `historyGetAllRecordsForAllAttributes`
+- `historyGetCharnameByID`
+
+In addition, each type define can have an override for `/singleton/persistent_type/proc/finalization_hook()`. This handy for types that don't have a single final event to save or when multiple times saving is too costly.
+
 #### Macros usage and differences
 
 ##### Generic
@@ -158,6 +180,8 @@ The data is quite arbitrary and not anything historic formatted? - Use a generic
 The macro requires a name, e.g. `my_custom_type`, a title and description (these need `" "`) for display purposes. If you are using generics or history, define if the type requires and attribute, if you are using character, the attribute is already required.
 
 If you are using history or character, you need to provide a cleanup rule. Pick one from `code\__DEFINES\persistence\cleanup.dm`.
+
+Call `SSpersistence.<proc>` (see above) to load and save content.
 
 ## Subsystem
 
