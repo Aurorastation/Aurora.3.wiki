@@ -9,8 +9,7 @@ Table of contents
 - For contributors:
   - What can be made persistent
   - Guide on persistent objects
-  - Guide on persistent generics
-  - Persistent history
+  - Guide on persistent type defines (persistent generics and history / character history)
 - For maintainers:
   - Subsystem lifecycle
   - Persistent type defines (Generics and History)
