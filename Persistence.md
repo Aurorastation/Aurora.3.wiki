@@ -1,5 +1,5 @@
 > [!WARNING]
-> Everything below this line is pre-written for the upcoming subsystem update and NOT YET AVAILABLE IN CODE.
+> Everything below is pre-written for the upcoming subsystem update and NOT YET AVAILABLE IN CODE.
 
 # Persistence
 
@@ -138,8 +138,8 @@ Each proc is documented in the subsystem.
 
 Generics mainly have:
 
-- `SSpersistence.genericSave`
-- `SSpersistence.genericLoad`
+- `genericSave`
+- `genericLoad`
 
 History (and the extended version characters) have a couple more:
 
@@ -172,15 +172,17 @@ In addition, each type define can have an override for `/singleton/persistent_ty
 #### Summary on generics and history
 
 Define a new persistent type using one of the macros above.  
+The data is quite arbitrary and not anything historic formatted? - Use a generic.  
 The to-be-made persistent data has a record-like form? - Use history.  
-The data is related to characters? - Use history+character.  
-The data is quite arbitrary and not anything historic formatted? - Use a generic.
+The data is related to characters? - Use history+character.
 
-The macro requires a name, e.g. `my_custom_type`, a title and description (these need `" "`) for display purposes. If you are using generics or history, define if the type requires and attribute, if you are using character, the attribute is already required.
+The macro requires a name, e.g. `my_custom_type`, a title and description (these need `" "`) for display purposes. If you are using generics or history, define if the type requires an attribute, if you are using character, the attribute is already required.
 
 If you are using history or character, you need to provide a cleanup rule. Pick one from `code\__DEFINES\persistence\cleanup.dm`.
 
 Call `SSpersistence.<proc>` (see above) to load and save content.
+
+Taking a look at existing types and searching for their type name in code to find how they call the subsystem and when is an easy way to understand how these types should be used. Inline documentation is also quite extensive.
 
 ## Subsystem
 
