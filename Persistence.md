@@ -164,6 +164,7 @@ If you are using history or character, you need to provide a cleanup rule. Pick 
 ### Lifecycle
 
 (Open in new tab for full resolution. The diagram is encoded with the source code, made using DrawIO.)
+
 <img width="100" height="100" alt="Persistence-subsystem-flowchart drawio" src="https://github.com/user-attachments/assets/a5332804-8d5b-474e-b141-4c2ee5873c5e" />
 
 ### Type defines
