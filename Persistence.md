@@ -1,42 +1,35 @@
 > [!WARNING]
-> The subsystem is currently undergoing major refactoring and changes.  
-> This page as a result may be currently not up-to-date.  
-> Ask the dev team if things don't add up.
+> Everything below this line is pre-written for the upcoming subsystem update and NOT YET AVAILABLE IN CODE.
 
-# Overview
+# Persistence
 
-The Persistency Subsystem (often referred to as "persistence" or "persistency") is the framework responsible for preserving data across rounds.
+Table of contents
 
-With the current implementation, any /obj can be made persistent with minimal effort. Other data types may require additional changes.
+- Overview
+- For contributors:
+  - What can be made persistent
+  - Guide on persistent objects
+  - Guide on persistent generics
+  - Persistent history
+- For maintainers:
+  - Subsystem lifecycle
+  - Persistent type defines (Generics and History)
 
-## Technical Intent
+## Overview
 
-**Subsystem:** `SSpersistence`
+The persistence subsystem / persistence framework is responsible for managing, creating and in the end saving any form of persistent content. It's the primary way of making any content persistent from round to round.
 
-The subsystem manages all active tracks (objects and data marked for persistence) and handles their saving at round end and restoration at round start.
-It relies on an SQL connection to an existing, migrated database.
+It is heavily tied into the game's database and features different ways to make different things persistent across rounds, namely: Objects, generics and history.
 
-### Lifecycle
+- Persistent objects are objects deriving from `/obj/`, primarily `/obj/item/`. This form of persistence is the only form that actually creates new objects by default when a new round starts. The objects existence is enough to be a valid form and can freely expanded by additional information on the object.
+- Persistent generics are information that don't belong into the mere existence of an object like persistent objects but don't have uniform data like history records. Nearly everything could be put into generics (there comes its name from). This type of persistence can be used for anything that doesn't require instantiation (objects) or features a record style format (history).
+- Persistent history is the second form of non-object persistence and a more structured format compared to generics. Any type of information that is either reoccuring, dependant on previous information or generally in a record form belongs into this category. The amount of data that can be saved is rather limited but provides more strongly defined structure.
 
-- **Round Start**
-  - Runs an async cleanup job, removing all tracks that have been expired for more than 30 days (`PERSISTENT_EXPIRATION_CLEANUP_DELAY_DAYS`).
-  - Instantiates saved tracks, applies their content, and registers them.
+## Persistent mechanics
 
-- **Round End**
-  - Processes all active tracks:
-    - New objects → inserted into the DB.
-    - Changed objects → updated in the DB.
-    - Inactive objects → marked as expired.
+In depth explanations and how to use each form of persistence.
 
-### Logging and Runtime Information
-
-- Dedicated log file: `persistence.log`
-- In MC (Master Controller):
-  - Displays the count of actively tracked objects.
-- In MC > Globals: Edit (VV):
-  - Filter by persistence_register to inspect currently tracked objects and their values.
-
-## /obj
+### Objects
 
 `/obj` is the base type that provides optional persistence functionality.
 
@@ -45,9 +38,9 @@ Key Properties (mostly internal, used by subsystem directly, not type logic)
 - Whether the object is actively tracked.
 - Track ID.
 - Persistency author ckey.
-- Default expiration time (PERSISTENT_DEFAULT_EXPIRATION_DAYS = 30).
+- Default expiration time (`PERSISTENT_DEFAULT_EXPIRATION_DAYS = 30`).
 
-Extension Points (Implementation for persistent types)
+Extension points (Implementation for persistent types)
 
 - Two method stubs must be overridden to implement persistence for a new type:
 
@@ -57,20 +50,15 @@ Extension Points (Implementation for persistent types)
 ```
 
 - `persistence_get_content()`
-  - Called at round end. Must return an associated list of values to save.  
-  - The list itself can be empty, use case for that for example are some types of trash.
+  - Called at round end by the subsystem for the object. Must return an associated list of values to save.  
+  - The list itself can be empty, if the objects existence is already enough and doesn't require more information.
 
 - `persistence_apply_content(content, x, y, z)`
-  - Called at round start. Receives the saved list and spawn coordinates, and must apply them to the object.
-  - Example that need saving depending on the game logic:
-    - name
-    - description
-    - icon_state
-    - icon path
-    - sound file paths
-    - And whatever makes your type special
+  - Called at round start  by the subsystem for the object. Receives the saved list and spawn coordinates, and must apply them to the object.
+  - In here the object can handle additional logic after getting spawned. The coordinates must be set yourself and the content list processed depending on whatever has been saved in `persistence_get_content()`.
+  - Note that the object instantiated by the subsystem at round start is instantiated without init args. Objects that depend init args should fall back to ? INITALIZE_HINT_LATELOAD` during Init, as this will give the subsystem the chance to apply the content and the object to continue with init logic after the subsystem is done in LateInitialize.
 
-## /obj/item – Persistent Trash
+#### /obj/item – Persistent Trash
 
 Items (`/obj/item/`) support a special variable: `persistency_considered_trash` (default: `false`)
 
@@ -80,7 +68,7 @@ When set to true, objects (e.g. snack wrappers) automatically become persistent 
 
 This makes it simple to introduce new persistent trash types without rewriting base logic.
 
-## Adding a New Persistent Type
+#### Adding a new persistent object
 
 Content Handling
 
@@ -91,7 +79,7 @@ Content Handling
 
 Expiration
 
-- Override `persistence_expiration_time_days` if needed.
+- Override the variable `persistence_expiration_time_days` if needed, provide a number (in days).
 - Use with caution—longer expiration times increase runtime object counts.
 - Expired tracks are skipped at round start and later deleted during cleanup.
 
@@ -99,12 +87,12 @@ Registration / Deregistration
 
 - Call `SSpersistence.register_track(object, ckey)` when your object should be tracked.
   - Example: Papers get registered when pinned to a notice board.
-  - The ckey should represent the player causing the register event if applicable
+  - The ckey should represent the player causing the register event if applicable.
     - Depending on game logic and use case, the ckey might not be viable for moderation purposes, hearts and minds.
   - Only objects on the main map level (Horizon) get tracked. Persistency is not support for away sites or shuttle away from the ship.
 - Call `SSpersistence.deregister_track(object)` when tracking should stop.
   - Example: Papers get deregistered when unpinned.
-  - Note: `SSpersistence.deregister_track` will be called when the object gets deleted (`/obj/Destroy()`) - Do not rely on this use case if possible, this is a technical fallback primarily.
+  - Note: `SSpersistence.deregister_track` will be called when the object gets deleted (`/obj/Destroy()`) - Do not rely on this use case if possible, this is a technical fallback primarily. Register and deregistering should be covered manually - Missing events for these use cases likely will result in sudden appreance of objects that should've been no longer be persistent in the first place.
 
 Saved content versioning considerations
 
@@ -115,7 +103,7 @@ Saved content versioning considerations
     - On save, only persist the new format (migrates data forward).
     - In a follow-up PR, remove old format handling.
 
-## Summary
+#### Summary on objects
 
 To add persistence to a new object type:
 
@@ -126,3 +114,64 @@ To add persistence to a new object type:
 - Adjust expiration time only if necessary.
 - Be mindful of migration when updating existing persistent types.
 - *A good example to look into would be the "papers on notice boards" implementation.*
+
+### Strong typed defines
+
+Persistent generics and history depend on strongly-typed defines.  
+These defines allow for a more rigid use of different persistent mechanics, allow stronger validation of content and make it easier to use.
+
+Generally, a type define can or should have an attribute:  
+When a type has no attribute only one of this type can be saved, if the type features an attribute, a type can be made persistent for each attribute.
+
+E.g.:
+
+- The Horizon position is universal, there are no variations of it, it's a persistent type without attribute and only one exists.
+- Mining point records depend on an individual crew member, the type needs an attribute to be indentifiable - The attribute here is the character ID.
+
+The macros needed to create the type defines can be found in:  
+`code\__DEFINES\persistence\type_defines.dm`
+
+The type definition themselves go into:  
+`code\__DEFINES\persistence\types.dm`
+
+#### Macros usage and differences
+
+##### Generic
+
+`CREATE_PERSISTENT_TYPE_GENERIC(TYPE_NAME, TITLE, DESCRIPTION, REQUIRES_ATTRIBUTE)`
+
+##### History
+
+`CREATE_PERSISTENT_TYPE_HISTORY(TYPE_NAME, TITLE, DESCRIPTION, REQUIRES_ATTRIBUTE, EXPIRATION_RULE)`
+
+##### Character
+
+`CREATE_PERSISTENT_TYPE_HISTORY_CHARACTER(TYPE_NAME, TITLE, DESCRIPTION, EXPIRATION_RULE)`
+
+#### Summary on generics and history
+
+Define a new persistent type using one of the macros above.  
+The to-be-made persistent data has a record-like form? - Use history.  
+The data is related to characters? - Use history+character.  
+The data is quite arbitrary and not anything historic formatted? - Use a generic.
+
+The macro requires a name, e.g. `my_custom_type`, a title and description (these need `" "`) for display purposes. If you are using generics or history, define if the type requires and attribute, if you are using character, the attribute is already required.
+
+If you are using history or character, you need to provide a cleanup rule. Pick one from `code\__DEFINES\persistence\cleanup.dm`.
+
+## Subsystem
+
+### Lifecycle
+
+(Click to enlarge, the diagram is encoded with the source code using DrawIO)
+
+### Type defines
+
+- Types when upserted are only able to update title and description. Changes to the type name will result in a *new* type being upserted. Unused type defines do not get deleted, they can be re-used when the name is the same.
+
+### Logging and Runtime Information
+
+- Dedicated log file: `persistence.log`
+- In MC (Master Controller):
+  - Displays the state of object, generics and history caches, displays if the subsystem has been set to not save or if in panic mode (failed init).
+- When using VV on the subsystem `object_track_register`, `history_cache` and `generic_cache` can be used to inspect the current holdings of the subsystem.
