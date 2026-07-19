@@ -1,6 +1,3 @@
-> [!WARNING]
-> Everything below is pre-written for the upcoming subsystem update and NOT YET AVAILABLE IN CODE.
-
 # Persistence
 
 Table of contents
