@@ -150,7 +150,8 @@ History (and the extended version characters) have a couple more:
 - `historyGetAllRecordsForAllAttributes`
 - `historyGetCharnameByID`
 
-In addition, each type define can have an override for `/singleton/persistent_type/proc/finalization_hook()`. This handy for types that don't have a single final event to save or when multiple times saving is too costly.
+In addition, each type define can have an override for `/singleton/persistent_type/proc/initialization_hook()` and `/singleton/persistent_type/proc/finalization_hook()`.  
+This handy for types that require a central init call because multiple types depend on it or that don't have a single final event to save or when multiple times saving is too costly.
 
 #### Macros usage and differences
 
