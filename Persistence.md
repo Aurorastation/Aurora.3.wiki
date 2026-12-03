@@ -41,18 +41,21 @@ Extension points (Implementation for persistent types)
 - Two method stubs must be overridden to implement persistence for a new type:
 
 ```dm
-/obj/proc/persistence_get_content()
-/obj/proc/persistence_apply_content(content, x, y, z)
+/obj/proc/persistent_objects_get_content()
+/obj/proc/persistent_objects_apply_content(content, x, y, z)
 ```
 
-- `persistence_get_content()`
+- `persistent_objects_get_content()`
   - Called at round end by the subsystem for the object. Must return an associated list of values to save.  
   - The list itself can be empty, if the objects existence is already enough and doesn't require more information.
 
-- `persistence_apply_content(content, x, y, z)`
+- `persistent_objects_apply_content(content, x, y, z)`
   - Called at round start  by the subsystem for the object. Receives the saved list and spawn coordinates, and must apply them to the object.
-  - In here the object can handle additional logic after getting spawned. The coordinates must be set yourself and the content list processed depending on whatever has been saved in `persistence_get_content()`.
+  - In here the object can handle additional logic after getting spawned. The coordinates must be set yourself and the content list processed depending on whatever has been saved in `persistent_objects_get_content()`.
   - Note that the object instantiated by the subsystem at round start is instantiated without init args. Objects that depend init args should fall back to ? INITALIZE_HINT_LATELOAD` during Init, as this will give the subsystem the chance to apply the content and the object to continue with init logic after the subsystem is done in LateInitialize.
+
+- `get_persistence_hint()`
+  - Persistent objects should provide a mechanics hint explaining what persists, how persistence is enabled or cancelled, and any relevant exclusions. Override /obj/proc/get_persistence_hint() and return persistence_hint("Description") to display the shared calendar marker and expiration tooltip. The duration defaults to persistent_objects_expiration_time_days; pass an explicit duration when describing another saved resource, and refreshes_each_round   = TRUE for stock whose expiration resets on each round-end save. These arguments only control the displayed information and must match the actual saving behavior. Actively tracked objects without an override receive a generic marker automatically.
 
 #### /obj/item – Persistent Trash
 
@@ -68,27 +71,27 @@ This makes it simple to introduce new persistent trash types without rewriting b
 
 Content Handling
 
-- Override `/obj/proc/persistence_get_content()`
+- Override `/obj/proc/persistent_objects_get_content()`
   - Return an associated list of values to save.
-- Override `/obj/proc/persistence_apply_content(content, x, y, z)`
+- Override `/obj/proc/persistent_objects_apply_content(content, x, y, z)`
   - Apply saved values (name, desc, sounds, icon state, etc.) and set coordinates.
 
 Expiration
 
-- Override the variable `persistence_expiration_time_days` if needed, provide a number (in days).
+- Override the variable `persistent_objects_expiration_time_days` if needed, provide a number (in days).
 - Use with caution—longer expiration times increase runtime object counts.
 - Expired tracks are skipped at round start and later deleted during cleanup.
 
 Registration / Deregistration
 
-- Call `SSpersistence.register_track(object, ckey)` when your object should be tracked.
+- Call `SSpersistence.objectsRegisterTrack(object, ckey)` when your object should be tracked.
   - Example: Papers get registered when pinned to a notice board.
   - The ckey should represent the player causing the register event if applicable.
     - Depending on game logic and use case, the ckey might not be viable for moderation purposes, hearts and minds.
   - Only objects on the main map level (Horizon) get tracked. Persistency is not support for away sites or shuttle away from the ship.
-- Call `SSpersistence.deregister_track(object)` when tracking should stop.
+- Call `SSpersistence.objectsDeregisterTrack(object)` when tracking should stop.
   - Example: Papers get deregistered when unpinned.
-  - Note: `SSpersistence.deregister_track` will be called when the object gets deleted (`/obj/Destroy()`) - Do not rely on this use case if possible, this is a technical fallback primarily. Register and deregistering should be covered manually - Missing events for these use cases likely will result in sudden appreance of objects that should've been no longer be persistent in the first place.
+  - Note: `SSpersistence.objectsDeregisterTrack` will be called when the object gets deleted (`/obj/Destroy()`) - Do not rely on this use case if possible, this is a technical fallback primarily. Register and deregistering should be covered manually - Missing events for these use cases likely will result in sudden appreance of objects that should've been no longer be persistent in the first place.
 
 Saved content versioning considerations
 
@@ -104,8 +107,8 @@ Saved content versioning considerations
 To add persistence to a new object type:
 
 - Override:
-  - `/obj/proc/persistence_get_content()` → return saved data.
-  - `/obj/proc/persistence_apply_content(content, x, y, z)` → apply saved data.
+  - `/obj/proc/persistent_objects_get_content()` → return saved data.
+  - `/obj/proc/persistent_objects_apply_content(content, x, y, z)` → apply saved data.
 - Add registration/deregistration logic.
 - Adjust expiration time only if necessary.
 - Be mindful of migration when updating existing persistent types.
